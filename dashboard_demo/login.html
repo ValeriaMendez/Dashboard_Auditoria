@@ -27,7 +27,6 @@
   button.ing{width:100%;margin-top:22px;font:inherit;font-weight:700;font-size:15px;padding:13px;border:none;border-radius:999px;background:var(--accent);color:#fff;cursor:pointer;box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 40%,transparent);}
   button.ing:disabled{opacity:.6;cursor:wait;}
   .err{min-height:20px;margin-top:12px;font-size:13px;color:var(--bad);font-weight:600;text-align:center;}
-  .pie{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--soft);text-align:center;line-height:1.4;}
 
   .btn-tema{position:absolute;top:12px;right:12px;width:28px;height:28px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text-soft);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
   .btn-tema:hover{color:var(--accent);border-color:var(--accent);}
@@ -77,8 +76,6 @@ h1 em{font-style:normal;color:#1173ef}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .pulse-lockup h1 span{color:#f3f7ff}}
 .visita{width:100%;margin-top:10px;padding:11px;border-radius:999px;border:1px solid currentColor;background:transparent;color:var(--soft);font:inherit;font-weight:700;cursor:pointer}
 .visita:hover{opacity:.8} .visita:focus-visible{outline:3px solid #ff622d;outline-offset:2px} .visita:disabled{opacity:.6;cursor:default}
-.app-signature{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:12px;font-size:11px;font-weight:700;color:var(--soft)}
-.app-signature img{width:22px;height:22px;object-fit:contain;border-radius:4px}
 </style>
 </head>
 <body>
@@ -115,7 +112,6 @@ h1 em{font-style:normal;color:#1173ef}
   <div class="err" id="err" role="alert"></div>
   <button class="ing" id="b" type="submit">Ingresar</button>
   <button class="visita" id="visita" type="button">Entrar como visitante</button>
-  <div class="pie">Versión de demostración con datos ficticios.<div class="app-signature"><span>Dashboard de Auditoría</span></div></div>
 </form>
 <script>
 const c = document.getElementById('c'), ver = document.getElementById('ver');
