@@ -1,5 +1,22 @@
 {
-  "usuarios": {},
+  "usuarios": {
+    "publico_view": {
+      "nombre": "publico_view",
+      "rol": "lector",
+      "paginas": [
+        "resumen",
+        "dia",
+        "asignaciones",
+        "especialistas",
+        "criterios",
+        "criterios-sup",
+        "mapa"
+      ],
+      "activo": true,
+      "alcance": "todos",
+      "sin_clave": true
+    }
+  },
   "sesiones_desde": 1791247008.4844842,
   "acciones_roles": {
     "editor": [

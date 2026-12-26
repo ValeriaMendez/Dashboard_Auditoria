@@ -7210,7 +7210,7 @@ function aplicarPerfil(p){
   caja.innerHTML = `<b></b>${ROL_TXT[p.rol] || p.rol}`;
   caja.querySelector('b').textContent = p.nombre || p.usuario;
   document.getElementById('btnCerrarSesion').hidden = false;
-  document.getElementById('btnCambiarClave').hidden = !!p.principal;
+  document.getElementById('btnCambiarClave').hidden = !!p.principal || !!p.sin_clave;
   try{ renderTabla(); }catch(_){}
 }
 async function iniciarSesionDashboard(){
