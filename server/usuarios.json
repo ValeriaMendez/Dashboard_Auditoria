@@ -1,0 +1,15 @@
+{
+  "usuarios": {},
+  "sesiones_desde": 1791247008.4844842,
+  "acciones_roles": {
+    "editor": [
+      "actualizar_auditorias",
+      "actualizar_ofsc",
+      "agenda_hoy",
+      "agenda_ofsc"
+    ],
+    "lector": [
+      "actualizar_ofsc"
+    ]
+  }
+}

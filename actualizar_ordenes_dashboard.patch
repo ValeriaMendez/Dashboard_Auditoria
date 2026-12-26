@@ -1,0 +1,65 @@
+--- a/dashboard/index.html
++++ b/dashboard/index.html
+@@ -1636,7 +1636,8 @@
+           <button class="acc-dots" id="btnAcciones" aria-label="Acciones" aria-haspopup="menu" aria-expanded="false" title="Acciones">&#8942;</button>
+           <div class="acc-panel" id="accPanel" role="menu">
+             <div class="acc-user" id="accUser" hidden></div>
+-            <button class="acc-item solo-editor" role="menuitem" id="btnForzarVerificacion" title="Vuelve a leer OFSC ahora mismo: actualiza el estado y el especialista de cada orden y agrega al pool (sin asignar) las órdenes nuevas que hayan aparecido. NO cambia ninguna asignación -- tarda 1-2 minutos en reflejarse.">🔄 Actualizar información de OFSC</button>
++            <button class="acc-item solo-editor" role="menuitem" id="btnActualizarOrdenes" title="Actualiza estados, especialistas y órdenes nuevas desde la base de SharePoint.">🔄 Actualizar órdenes</button>
++            <button class="acc-item solo-editor" role="menuitem" id="btnForzarVerificacion" title="Vuelve a leer OFSC ahora mismo: actualiza el estado y el especialista de cada orden y agrega al pool (sin asignar) las órdenes nuevas que hayan aparecido. NO cambia ninguna asignación -- tarda 1-2 minutos en reflejarse.">Actualizar información de OFSC (respaldo)</button>
+             <button class="acc-item solo-admin" role="menuitem" id="btnAgendaHoy" hidden title="Vuelve a armar la agenda y la asignación de HOY (no la de mañana) leyendo OFSC ahora mismo -- tarda 2-3 minutos en reflejarse.">📅 Actualizar agenda de hoy</button>
+             <button class="acc-item solo-admin" role="menuitem" id="btnAgendaManana" hidden title="Arma ahora la agenda y la asignación de MAÑANA (lo mismo que hace el proceso automático de la tarde) leyendo OFSC -- tarda 2-3 minutos en reflejarse.">⏭ Adelantar agenda de mañana</button>
+             <div class="acc-sep solo-editor"></div>
+@@ -5865,39 +5866,31 @@
+   return 2*r*Math.asin(Math.sqrt(a));
+ }
+ 
+-// ---- Botón "Actualizar información de OFSC" (Valeria, 17/09/2026) ----
+-// Dispara desde el propio dashboard el mismo chequeo que ya corre solo a
+-// las 8:30am y 12pm (scraper/verificar_cortes.py, workflow
+-// .github/workflows/verificar_cortes.yml) -- vuelve a leer OFSC de HOY y
+-// reasigna sola cualquier actividad que aparezca cancelada/suspendida. NO
+-// toca la agenda de mañana ni recalcula la asignación completa, solo tapa
+-// huecos puntuales de hoy (igual que el corte automático).
+-// El botón llama a POST /api/forzar-verificacion (server/app.py), que le
+-// pide a la API de GitHub que dispare el workflow ("workflow_dispatch" --
+-// ya estaba habilitado en el archivo .yml). GitHub tarda 1-2 minutos en
+-// arrancarlo y correrlo; el resultado se ve solo cuando Render redeploye
+-// con los datos nuevos (como cualquier otro corte automático), no al
+-// instante -- por eso el mensaje de abajo no dice "listo", dice "en camino".
+-document.getElementById('btnForzarVerificacion').addEventListener('click', async (ev)=>{
++// Actualización principal desde SharePoint y consulta directa de respaldo.
++async function solicitarActualizacionOrdenes(ev, ruta, fuente){
+   const btn = ev.currentTarget;
+   const original = btn.textContent;
+   btn.disabled = true;
+-  btn.textContent = '⏳ Disparando...';
++  btn.textContent = '⏳ Solicitando...';
+   try{
+-    const resp = await fetch('/api/forzar-verificacion', {method:'POST'});
++    const resp = await fetch(ruta, {method:'POST'});
+     const datos = await resp.json().catch(()=>({}));
+     if(resp.ok && datos.ok){
+-      alert('Listo -- se le pidió a GitHub que lea OFSC ahora mismo: se actualizan estados, especialistas y órdenes nuevas (quedan sin asignar en el pool). No cambia ninguna asignación. Tarda unos 3-5 minutos en correr y luego Render se vuelve a desplegar (1-3 minutos más). Después de eso la pantalla se actualiza sola en menos de 1 minuto; no hace falta recargar. Si pasados ~10 minutos no cambia nada, revisa en GitHub > Actions que la corrida "Cortes AM y mediodía" haya salido en verde.');
+-    } else {
+-      alert('No se pudo disparar el chequeo: ' + (datos.mensaje || `error ${resp.status}`));
++      alert('Actualización solicitada desde ' + fuente + '. GitHub Actions procesará los datos y el panel los mostrará después del despliegue en Render. Las asignaciones se conservan.');
++    }else{
++      alert('No se pudo solicitar la actualización: ' + (datos.mensaje || `error ${resp.status}`));
+     }
+   }catch(e){
+-    alert('No se pudo contactar al servidor para disparar el chequeo (¿estás viendo el dashboard fuera de Render?).');
++    alert('No se pudo contactar al servidor para solicitar la actualización.');
+   }finally{
+     btn.disabled = false;
+     btn.textContent = original;
+   }
+-});
++}
++document.getElementById('btnActualizarOrdenes').addEventListener('click', ev =>
++  solicitarActualizacionOrdenes(ev, '/api/actualizar-ordenes', 'SharePoint'));
++document.getElementById('btnForzarVerificacion').addEventListener('click', ev =>
++  solicitarActualizacionOrdenes(ev, '/api/forzar-verificacion', 'OFSC'));
+ 
+ // ---- Botón "Actualizar agenda de hoy" (Valeria, 01/10/2026) ----
+ // Corre el proceso diario completo (.github/workflows/daily.yml) pero con

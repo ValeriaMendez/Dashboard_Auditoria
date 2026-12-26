@@ -1,0 +1,132 @@
+--- a/dashboard/index.html
++++ b/dashboard/index.html
+@@ -1639,7 +1639,8 @@
+             <button class="acc-item solo-editor" role="menuitem" id="btnActualizarOrdenes" title="Actualiza estados, especialistas y órdenes nuevas desde la base de SharePoint.">🔄 Actualizar órdenes</button>
+             <button class="acc-item solo-editor" role="menuitem" id="btnForzarVerificacion" title="Vuelve a leer OFSC ahora mismo: actualiza el estado y el especialista de cada orden y agrega al pool (sin asignar) las órdenes nuevas que hayan aparecido. NO cambia ninguna asignación -- tarda 1-2 minutos en reflejarse.">Actualizar información de OFSC (respaldo)</button>
+             <button class="acc-item solo-admin" role="menuitem" id="btnAgendaHoy" hidden title="Vuelve a armar la agenda y la asignación de HOY (no la de mañana) leyendo OFSC ahora mismo -- tarda 2-3 minutos en reflejarse.">📅 Actualizar agenda de hoy</button>
+-            <button class="acc-item solo-admin" role="menuitem" id="btnAgendaManana" hidden title="Arma ahora la agenda y la asignación de MAÑANA (lo mismo que hace el proceso automático de la tarde) leyendo OFSC -- tarda 2-3 minutos en reflejarse.">⏭ Adelantar agenda de mañana</button>
++            <button class="acc-item solo-admin" role="menuitem" id="btnAgendaSharePoint" hidden>Adelantar agenda de mañana (SharePoint)</button>
++            <button class="acc-item solo-admin" role="menuitem" id="btnAgendaManana" hidden title="Arma ahora la agenda y la asignación de MAÑANA (lo mismo que hace el proceso automático de la tarde) leyendo OFSC -- tarda 2-3 minutos en reflejarse.">⏭ Adelantar agenda de mañana (OFSC · respaldo)</button>
+             <div class="acc-sep solo-editor"></div>
+             <button class="acc-item" role="menuitem" id="btnCambiarClave" hidden>🔑 Cambiar contraseña</button>
+             <button class="acc-item" role="menuitem" id="btnCerrarSesion" hidden>⎋ Cerrar sesión</button>
+@@ -5935,6 +5936,22 @@
+   'Esto vuelve a armar la agenda y la asignación de HOY y reemplaza la que está publicada ahora. ¿Continuar?',
+   'Listo -- se le pidió a GitHub armar la agenda de HOY. Tarda 2-3 minutos en correr y luego unos minutos más en publicarse; recarga el dashboard después.',
+   'No se pudo actualizar la agenda: '));
++document.getElementById('btnAgendaSharePoint').addEventListener('click', async ev=>{
++  if(!confirm('¿Generar la agenda de mañana desde SharePoint? Si se publica, reemplazará la agenda visible.')) return;
++  const btn = ev.currentTarget;
++  btn.disabled = true;
++  try{
++    const resp = await fetch('/api/adelantar-agenda-sharepoint', {method:'POST'});
++    const datos = await resp.json().catch(()=>({}));
++    alert(resp.ok && datos.ok
++      ? 'Agenda de mañana solicitada. Verifica el resultado en GitHub Actions.'
++      : (datos.mensaje || 'No se pudo solicitar la agenda (' + resp.status + ').'));
++  }catch(e){
++    alert('No se pudo contactar al servidor.');
++  }finally{
++    btn.disabled = false;
++  }
++});
+ document.getElementById('btnAgendaManana').addEventListener('click', ev=>pedirAgenda(ev, '/api/actualizar-agenda-manana',
+   'Esto arma ahora la agenda y la asignación de MAÑANA y reemplaza la que está publicada (la de hoy dejará de verse en el dashboard). ¿Continuar?',
+   'Listo -- se le pidió a GitHub armar la agenda de MAÑANA. Tarda 2-3 minutos en correr y luego unos minutos más en publicarse; recarga el dashboard después.',
+--- a/server/app.py
++++ b/server/app.py
+@@ -643,6 +643,18 @@
+     dias_adelante=0 (agenda de HOY). Sirve para recuperar el día cuando la corrida de la tarde
+     anterior falló. Tarda ~2-3 minutos y luego Render redeploya con el latest.json nuevo."""
+     return _disparar_agenda(0)
++
++
++@app.route("/api/adelantar-agenda-sharepoint", methods=["POST"])
++@requiere_admin
++def adelantar_agenda_sharepoint():
++    fecha = (datetime.now(ZoneInfo("America/Lima")) + timedelta(days=1)).strftime("%Y-%m-%d")
++    if _leer_reasignaciones_fresco().get(fecha):
++        return jsonify({"ok": False, "mensaje": f"La agenda del {fecha} tiene cambios manuales y está protegida."}), 409
++    ok, mensaje = _disparar_workflow_github(
++        DAILY_WORKFLOW, VERIFICAR_CORTES_REF, {"dias_adelante": "1", "fuente": "sharepoint"}
++    )
++    return jsonify({"ok": ok, "mensaje": mensaje}), (200 if ok else 502)
+ 
+ 
+ @app.route("/api/actualizar-agenda-manana", methods=["POST"])
+--- a/.github/workflows/daily.yml
++++ b/.github/workflows/daily.yml
+@@ -21,6 +21,11 @@
+       dias_adelante:
+         description: "0 = agenda de HOY, 1 = agenda de MAÑANA (normal)"
+         default: "1"
++      fuente:
++        description: "Fuente para generar la agenda"
++        type: choice
++        options: [ofsc, sharepoint]
++        default: ofsc
+       forzar:
+         description: "no (normal) = si la agenda de esa fecha ya tiene cambios manuales, NO se toca. si = regenerarla igual."
+         default: "no"
+@@ -43,6 +48,7 @@
+         timeout-minutes: 12
+         run: |
+           pip install -r requirements.txt
++          if [ "${{ inputs.fuente }}" = "sharepoint" ]; then exit 0; fi
+           ok=0
+           for i in 1 2 3; do
+             timeout 240 playwright install --with-deps chromium && ok=1 && break
+@@ -57,6 +63,11 @@
+           OFSC_URL: ${{ secrets.OFSC_URL }}
+           OFSC_USERNAME: ${{ secrets.OFSC_USERNAME }}
+           OFSC_PASSWORD: ${{ secrets.OFSC_PASSWORD }}
++          FUENTE_AGENDA: ${{ inputs.fuente || 'ofsc' }}
++          BASE_OFSC_URL: ${{ secrets.BASE_OFSC_URL }}
++          GRAPH_TENANT_ID: ${{ secrets.GRAPH_TENANT_ID }}
++          GRAPH_CLIENT_ID: ${{ secrets.GRAPH_CLIENT_ID }}
++          GRAPH_CLIENT_SECRET: ${{ secrets.GRAPH_CLIENT_SECRET }}
+           CUTOFF_HOUR_LIMA: "18"
+           DIAS_ADELANTE: ${{ github.event.inputs.dias_adelante || '1' }}
+         run: python scraper/run_daily.py
+@@ -67,9 +78,9 @@
+         # mas fresca, no la del inicio de la corrida) y, si esa fecha tiene cambios manuales,
+         # se descarta la asignacion recien generada. Ver scripts/proteger_asignacion.py.
+         # Este paso NO toca reasignaciones.json (solo lo lee).
+-        if: always()
++        if: success() || (always() && inputs.fuente != 'sharepoint')
+         env:
+-          FORZAR: ${{ github.event.inputs.forzar || 'no' }}
++          FORZAR: ${{ inputs.fuente != 'sharepoint' && github.event.inputs.forzar || 'no' }}
+         run: |
+           git fetch origin main || true
+           git show origin/main:dashboard/data/latest.json > /tmp/latest_publicado.json 2>/dev/null || echo '{}' > /tmp/latest_publicado.json
+@@ -91,7 +102,7 @@
+         # el cruce de Recurso/Grupo del Formulario de Auditoría no dependa de
+         # nadie. Si el scraper falló y no se generó ninguno de los dos, este
+         # paso no hace nada.
+-        if: always()
++        if: success() || (always() && inputs.fuente != 'sharepoint')
+         run: |
+           git config user.name "entel-audit-bot"
+           git config user.email "actions@github.com"
+--- a/scraper/run_daily.py
++++ b/scraper/run_daily.py
+@@ -67,10 +67,14 @@
+     reducido = out_dir / f"reducido_{hoy}.xlsx"
+     asignacion = out_dir / f"asignacion_{hoy}.xlsx"
+ 
+-    run([sys.executable, str(ROOT / "scraper" / "download_ofsc.py"), "--salida", str(export_completo),
+-         "--dias-adelante", str(dias_adelante)])
+-    run([sys.executable, str(ROOT / "scripts" / "reduce_export.py"),
+-         "--entrada", str(export_completo), "--salida", str(reducido)])
++    if os.environ.get("FUENTE_AGENDA") == "sharepoint":
++        run([sys.executable, str(ROOT / "scripts" / "leer_base_sharepoint.py"),
++             "--fecha", manana, "--salida", str(reducido)])
++    else:
++        run([sys.executable, str(ROOT / "scraper" / "download_ofsc.py"), "--salida", str(export_completo),
++             "--dias-adelante", str(dias_adelante)])
++        run([sys.executable, str(ROOT / "scripts" / "reduce_export.py"),
++             "--entrada", str(export_completo), "--salida", str(reducido)])
+     run([sys.executable, str(ROOT / "scripts" / "assign_auditors.py"),
+          "--entrada", str(reducido),
+          "--auditores", str(ROOT / "config" / "auditores.json"),
