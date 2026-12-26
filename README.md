@@ -83,6 +83,7 @@ Un equipo de auditoría debe decidir cada día qué instalaciones visitar, quié
 | Roles de administrador, editor y lector | 🔐 |
 | Permisos por página y por acción | 🔐 |
 | Gestión de usuarios y cierre de todas las sesiones | 🔐 |
+| Conteo de visitas con GoatCounter, sin cookies ni datos de usuario | ✅ |
 | Contraseñas cifradas con hash y límite de intentos de ingreso | ✅ |
 
 ## Capturas

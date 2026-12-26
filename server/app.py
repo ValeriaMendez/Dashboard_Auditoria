@@ -77,7 +77,7 @@ DASHBOARD_DIR = ROOT / "dashboard_demo"
 
 # static_folder=None: antes Flask servía dashboard/ solo, SIN pedir login (por ejemplo
 # /data/latest.json o /index.html quedaban abiertos). Ahora todo archivo pasa por
-# las rutas de abajo, que sí exigen sesión (salvo login.html).
+# las rutas de abajo, que sí exigen sesión (salvo login.html y visitas.js).
 app = Flask(__name__, static_folder=None)
 
 SUPERVISORES_NOMBRES = {"Nicolas Prado", "Ivan Montes", "Hugo Rivas",
@@ -497,6 +497,12 @@ def api_cerrar_sesiones():
 @app.route("/login")
 def pagina_login():
     return send_from_directory(DASHBOARD_DIR, "login.html")
+
+
+@app.route("/visitas.js")
+def contador_visitas():
+    """Contador de visitas: público porque también lo usa la pantalla de ingreso."""
+    return send_from_directory(DASHBOARD_DIR, "visitas.js")
 
 
 def _leer_reasignaciones_local() -> dict:

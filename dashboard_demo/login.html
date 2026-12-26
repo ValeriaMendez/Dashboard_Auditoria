@@ -113,6 +113,7 @@ h1 em{font-style:normal;color:#1173ef}
   <button class="ing" id="b" type="submit">Ingresar</button>
   <button class="visita" id="visita" type="button">Entrar como visitante</button>
 </form>
+<script src="/visitas.js" async onload="contarVisita('/login', 'Ingreso')"></script>
 <script>
 const c = document.getElementById('c'), ver = document.getElementById('ver');
 ver.addEventListener('click', () => {
@@ -141,7 +142,10 @@ document.getElementById('f').addEventListener('submit', e => {
   entrar(document.getElementById('u').value, c.value);
 });
 // Cuenta de solo lectura, sin contraseña (ver "sin_clave" en server/usuarios.json).
-visita.addEventListener('click', () => entrar('publico_view', ''));
+visita.addEventListener('click', () => {
+  if (window.contarVisita) contarVisita('entrar-como-visitante', 'Entrar como visitante', true);
+  entrar('publico_view', '');
+});
 </script>
 <script>
 // Boton de tema claro/oscuro (Valeria, 06/10/2026): recuerda la eleccion en este navegador.
