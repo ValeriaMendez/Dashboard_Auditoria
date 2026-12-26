@@ -75,6 +75,8 @@ h1 em{font-style:normal;color:#1173ef}
 .pulse-lockup h1 span{color:#081d50}
 :root[data-theme="dark"] .pulse-lockup h1 span{color:#f3f7ff}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .pulse-lockup h1 span{color:#f3f7ff}}
+.visita{width:100%;margin-top:10px;padding:11px;border-radius:999px;border:1px solid currentColor;background:transparent;color:var(--soft);font:inherit;font-weight:700;cursor:pointer}
+.visita:hover{opacity:.8} .visita:focus-visible{outline:3px solid #ff622d;outline-offset:2px} .visita:disabled{opacity:.6;cursor:default}
 .app-signature{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:12px;font-size:11px;font-weight:700;color:var(--soft)}
 .app-signature img{width:22px;height:22px;object-fit:contain;border-radius:4px}
 </style>
@@ -112,7 +114,8 @@ h1 em{font-style:normal;color:#1173ef}
     <button type="button" class="ver" id="ver" aria-label="Mostrar u ocultar la contraseña">Mostrar</button></div>
   <div class="err" id="err" role="alert"></div>
   <button class="ing" id="b" type="submit">Ingresar</button>
-  <div class="pie">Acceso solo para personal autorizado.<br>¿Problemas para entrar? Escribe a la coordinación de Calidad.<div class="app-signature"><span>Dashboard de Auditoría</span></div></div>
+  <button class="visita" id="visita" type="button">Entrar como visitante</button>
+  <div class="pie">Versión de demostración con datos ficticios.<div class="app-signature"><span>Dashboard de Auditoría</span></div></div>
 </form>
 <script>
 const c = document.getElementById('c'), ver = document.getElementById('ver');
@@ -121,13 +124,12 @@ ver.addEventListener('click', () => {
   c.type = mostrar ? 'text' : 'password';
   ver.textContent = mostrar ? 'Ocultar' : 'Mostrar';
 });
-document.getElementById('f').addEventListener('submit', async e => {
-  e.preventDefault();
-  const b = document.getElementById('b'), err = document.getElementById('err');
-  b.disabled = true; err.textContent = '';
+const b = document.getElementById('b'), visita = document.getElementById('visita'), err = document.getElementById('err');
+async function entrar(usuario, clave) {
+  b.disabled = visita.disabled = true; err.textContent = '';
   try {
     const r = await fetch('/api/login', {method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({usuario: document.getElementById('u').value, clave: c.value})});
+      body: JSON.stringify({usuario, clave})});
     const d = await r.json().catch(() => ({}));
     if (r.ok && d.ok) {
       const n = new URLSearchParams(location.search).get('next') || '/';
@@ -136,8 +138,14 @@ document.getElementById('f').addEventListener('submit', async e => {
     }
     err.textContent = d.mensaje || 'No se pudo ingresar.';
   } catch (_) { err.textContent = 'No se pudo conectar con el servidor.'; }
-  b.disabled = false;
+  b.disabled = visita.disabled = false;
+}
+document.getElementById('f').addEventListener('submit', e => {
+  e.preventDefault();
+  entrar(document.getElementById('u').value, c.value);
 });
+// Cuenta de solo lectura, sin contraseña (ver "sin_clave" en server/usuarios.json).
+visita.addEventListener('click', () => entrar('publico_view', ''));
 </script>
 <script>
 // Boton de tema claro/oscuro (Valeria, 06/10/2026): recuerda la eleccion en este navegador.
