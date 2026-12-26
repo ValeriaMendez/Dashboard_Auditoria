@@ -11,7 +11,7 @@ auditor. PM: cercana a la actividad AM recién asignada (o a la base del
 auditor si no hubo AM).
 
 Historial de la regla de prioridad por Grupo (columna "Grupo",
-G1/G2/G3, cruzada en reduce_export.py contra Lista_ET_NAZCA.xlsx):
+G1/G2/G3, cruzada en reduce_export.py contra Lista_ET_CALIDAD.xlsx):
   - 31/08/2026: Valeria pidió priorizar Grupo G2/G3 antes que la
     cercanía (de las G2/G3 disponibles, la más cercana; si no había
     ninguna, se caía al resto del pool).
@@ -25,9 +25,9 @@ G1/G2/G3, cruzada en reduce_export.py contra Lista_ET_NAZCA.xlsx):
     dato informativo en la tabla/Detalle), solo dejó de influir en el
     orden de asignación.
 
-  - 29/09/2026: la exclusion de tecnicos BMP por umbral mensual se
-    reemplaza por una PRIORIZACION por conteo de auditorias del ET (HOME y
-    BMP por igual): entre las actividades disponibles se elige primero la
+  - 29/09/2026: la exclusion de tecnicos ALFA por umbral mensual se
+    reemplaza por una PRIORIZACION por conteo de auditorias del ET (BETA y
+    ALFA por igual): entre las actividades disponibles se elige primero la
     de los ET con MENOS auditorias en el mes en curso y, a igual conteo, la
     mas cercana. Ya no se excluye a nadie. El conteo es por ID WO distinto
     (mismo criterio que el cruce Formulario x Base OFSC de Power BI).
@@ -111,7 +111,7 @@ avísame y lo ajustamos.
 
 Uso:
     python scripts/assign_auditors.py \
-        --entrada "ActividadesNAZCA_HOGAR_27_08_26_reducido.xlsx" \
+        --entrada "ActividadesCALIDAD_CAMPO_27_08_26_reducido.xlsx" \
         --auditores config/auditores.json \
         --salida data/output/asignacion_2026-08-27.xlsx
 """
@@ -142,7 +142,7 @@ COL_DISTRITO = "Distrito"
 COL_AUDITOR = "Auditor"
 COL_ESTADO = "Estado de actividad"  # opcional -- ver cargar_actividades()
 COL_ESPECIALISTA = "Especialista Técnico"  # opcional -- tecnico OFSC del dia (columna "Recurso" del export)
-COL_GRUPO = "Grupo"  # opcional -- G1/G2/G3, cruzado en reduce_export.py contra Lista_ET_NAZCA.xlsx.
+COL_GRUPO = "Grupo"  # opcional -- G1/G2/G3, cruzado en reduce_export.py contra Lista_ET_CALIDAD.xlsx.
 # Dato informativo desde el 07/09/2026 -- ya NO se usa para priorizar (ver docstring arriba).
 
 REQUIRED_COLS = [
@@ -170,9 +170,9 @@ GENERAR_BACKUPS = False
 
 # ---------------------------------------------------------------------------
 # Priorizacion por conteo de auditorias del ET (Valeria, 29/09/2026): antes
-# (14-17/09/2026) se EXCLUIA a los tecnicos BMP con 4+ auditorias en el mes.
+# (14-17/09/2026) se EXCLUIA a los tecnicos ALFA con 4+ auditorias en el mes.
 # Ahora no se excluye a nadie: se prioriza a los ET con MENOS auditorias en
-# el mes calendario en curso (hora de Lima), tanto de HOME como de BMP, y a
+# el mes calendario en curso (hora de Lima), tanto de BETA como de ALFA, y a
 # igual conteo gana la actividad mas cercana. El conteo es por ID WO
 # distinto (una misma instalacion auditada 2 veces cuenta 1 vez); si la
 # auditoria no trae ID WO (hoja vieja del Formulario) se usa la OT.
@@ -192,7 +192,7 @@ def _sin_tildes(s: str) -> str:
 
 
 def _limpiar_prefijo_socio(s: str) -> str:
-    for p in ("HOME_", "BMP_"):
+    for p in ("BETA_", "ALFA_"):
         if s.upper().startswith(p):
             return s[len(p):].strip()
     return s
@@ -321,7 +321,7 @@ def datos_supervision(formulario: Path, fecha, criterios: dict, ets_path: Path) 
     for a in auditorias:
         et = str(a.get("recurso") or "").strip()
         partner = str(a.get("partner") or "").strip().upper()
-        if et and partner in ("HOME", "BMP"):
+        if et and partner in ("BETA", "ALFA"):
             partners[et] = partner
         try:
             fa = datetime.strptime(str(a.get("fecha_iso") or "")[:10], "%Y-%m-%d").date()
@@ -333,21 +333,21 @@ def datos_supervision(formulario: Path, fecha, criterios: dict, ets_path: Path) 
         et, partner = str(e.get("nombre") or "").strip(), str(e.get("partner") or "").strip().upper()
         if et:
             criticos.add(et)
-            if partner in ("HOME", "BMP"): partners[et] = partner
+            if partner in ("BETA", "ALFA"): partners[et] = partner
     for e in criterios.get("desempeno_bajo", []):
         et, partner = str(e.get("nombre") or "").strip(), str(e.get("partner") or "").strip().upper()
-        if et and partner in ("HOME", "BMP"):
+        if et and partner in ("BETA", "ALFA"):
             partners[et] = partner
     tmo = set()
     for e in criterios.get("tmo_alto", []):
         et, partner = str(e.get("nombre") or "").strip(), str(e.get("partner") or "").strip().upper()
         if et:
             tmo.add(et)
-            if partner in ("HOME", "BMP"): partners[et] = partner
+            if partner in ("BETA", "ALFA"): partners[et] = partner
     try:
         for e in json.loads(ets_path.read_text(encoding="utf-8")).get("ets", []):
             et, partner = str(e.get("nombre") or "").strip(), str(e.get("partner") or "").strip().upper()
-            if et and partner in ("HOME", "BMP"): partners[et] = partner
+            if et and partner in ("BETA", "ALFA"): partners[et] = partner
     except Exception:
         pass
     return criticos, tmo, partners
@@ -391,8 +391,8 @@ def valor_por_et(especialista: str, valores) -> bool:
 def partner_del_et(especialista: str, partners: dict[str, str]) -> str:
     raw = str(especialista or "").strip()
     up = raw.upper()
-    if up.startswith("HOME_"): return "HOME"
-    if up.startswith("BMP_"): return "BMP"
+    if up.startswith("BETA_"): return "BETA"
+    if up.startswith("ALFA_"): return "ALFA"
     for et, partner in partners.items():
         if mismo_tecnico(raw, et): return partner
     return ""
@@ -423,7 +423,7 @@ def conteo_auditorias_por_tecnico_mes(ruta_formulario_json: Path, fecha=None) ->
     """Lee data/output/formulario_auditoria.json (lo arma
     build_dashboard_data.py y lo sube a este mismo repo) y devuelve
     {tecnico: auditorias del mes en curso (hora de Lima)}, contando ID WO
-    distintos por tecnico, de HOME y BMP. {} si el archivo todavia no
+    distintos por tecnico, de BETA y ALFA. {} si el archivo todavia no
     existe -- entonces nadie tiene prioridad y se asigna solo por cercania."""
     if not ruta_formulario_json.exists():
         return {}
@@ -442,7 +442,7 @@ def conteo_auditorias_por_tecnico_mes(ruta_formulario_json: Path, fecha=None) ->
 
 def top_auditados_mes_anterior(ruta_formulario_json: Path, n: int = 5, fecha=None) -> list[str]:
     """Los n ET con mas auditorias (ID WO distintos) en el MES ANTERIOR (hora de
-    Lima), de HOME y BMP. [] si el archivo no existe o no hay datos de ese mes.
+    Lima), de BETA y ALFA. [] si el archivo no existe o no hay datos de ese mes.
     Empate en el ultimo lugar: se desempata por nombre."""
     if not ruta_formulario_json.exists():
         return []
@@ -850,7 +850,7 @@ def asignar(
                 pool = df.index[disponibles_mask & (df["_turno"] == t) & (df[COL_AUDITOR] == "")].tolist()
                 for idx in pool:
                     partner_et = str(df.at[idx, "_partner_sup"] or "").upper()
-                    if partner_sup not in ("HOME", "BMP") or partner_et != partner_sup:
+                    if partner_sup not in ("BETA", "ALFA") or partner_et != partner_sup:
                         continue
                     prioridad = 0 if df.at[idx, "_et_nuevo"] else 1 if df.at[idx, "_crit_sup"] else 2 if df.at[idx, "_tmo_sup"] else 3
                     if prioridad >= 3:
@@ -926,7 +926,7 @@ def asignar(
                 pool = df.index[disponibles_mask & (df["_turno"] == t) & (df[COL_AUDITOR] == "")].tolist()
                 for idx in pool:
                     partner_et = str(df.at[idx, "_partner_sup"] or "").upper()
-                    if partner_sup not in ("HOME", "BMP") or partner_et != partner_sup:
+                    if partner_sup not in ("BETA", "ALFA") or partner_et != partner_sup:
                         continue
                     prioridad = 0 if df.at[idx, "_et_nuevo"] else 1 if df.at[idx, "_crit_sup"] else 2 if df.at[idx, "_tmo_sup"] else 3
                     fuera = bool(zonas_sup) and df.at[idx, "_dist_norm"] not in zonas_sup
@@ -1135,7 +1135,7 @@ def main():
     print(f"Actividades asignadas: {total_asignadas} de {len(df_final)}")
     if conteo_tecnicos:
         top = sorted(conteo_tecnicos.items(), key=lambda kv: -kv[1])[:5]
-        print("\nPrioridad por menos auditorias del mes (HOME y BMP). Mas auditados: "
+        print("\nPrioridad por menos auditorias del mes (BETA y ALFA). Mas auditados: "
               + ", ".join(f"{n} ({c})" for n, c in top))
     else:
         print("\nSin conteo de auditorias del mes: se asigno solo por cercania.")

@@ -18,7 +18,7 @@ services:
   # Sitio del dashboard, protegido con usuario/contraseña (ver server/app.py)
   # (los datos publicados son ficticios).
   - type: web
-    name: entel-audit-dashboard
+    name: pulse-audit-dashboard
     env: python
     plan: free
     autoDeploy: true

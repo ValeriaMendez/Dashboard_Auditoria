@@ -39,9 +39,9 @@
 [32m+[m[32m        ej. "Perez Juan".[m
 [32m+[m[32m      - mapa_tecnicos_ofsc.json (scraper de OFSC, ver[m
 [32m+[m[32m        scripts/actualizar_mapa_tecnicos.py) trae el nombre completo, a[m
-[32m+[m[32m        veces con un prefijo de socio pegado adelante, ej. "BMP_PEREZ[m
+[32m+[m[32m        veces con un prefijo de socio pegado adelante, ej. "ALFA_PEREZ[m
 [32m+[m[32m        LOPEZ JUAN CARLOS" o sin prefijo "PEREZ LOPEZ JUAN CARLOS".[m
-[32m+[m[32m    Importante: ese prefijo HOME_/BMP_ es el socio con el que OFSC tiene[m
+[32m+[m[32m    Importante: ese prefijo BETA_/ALFA_ es el socio con el que OFSC tiene[m
 [32m+[m[32m    catalogado al tecnico, y NO tiene por que coincidir con el campo[m
 [32m+[m[32m    'partner' (Partner Auditado) de una auditoria puntual -- son 2 cosas[m
 [32m+[m[32m    distintas (un tecnico de un socio puede quedar registrado auditando[m
@@ -56,7 +56,7 @@
 [32m+[m[32m    Todo se devuelve en formato "Titulo" (una sola mayuscula inicial por[m
 [32m+[m[32m    palabra) para que se vea igual sin importar como vino de origen.[m
 [32m+[m[32m    """[m
-[32m+[m[32m    PREFIJOS_SOCIO = ("HOME_", "BMP_")[m
+[32m+[m[32m    PREFIJOS_SOCIO = ("BETA_", "ALFA_")[m
 [32m+[m
 [32m+[m[32m    def _sin_prefijo(n: str) -> str:[m
 [32m+[m[32m        for p in PREFIJOS_SOCIO:[m

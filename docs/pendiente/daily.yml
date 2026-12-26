@@ -4,7 +4,7 @@ on:
     # 23:15 UTC = 18:15 hora de Lima (UTC-5), de domingo a viernes.
     # Confirmado por Valeria (03/09/2026): OFSC recién asigna el "Recurso"
     # (el técnico) a las 6pm -- antes de eso, el export trae la cola
-    # ("NAZCA_HOGAR") en vez del técnico. Se corre 15 min después de las
+    # ("CALIDAD_CAMPO") en vez del técnico. Se corre 15 min después de las
     # 6pm en vez de justo a las 6pm en punto, para no chocar con el
     # momento exacto en que OFSC hace la asignación.
     # Si cambia la hora de corte, ajusta "23:15" (UTC = hora Lima + 5).

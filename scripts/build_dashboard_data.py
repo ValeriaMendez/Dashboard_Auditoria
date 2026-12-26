@@ -22,7 +22,7 @@ Uso:
         --salida data/output/formulario_auditoria.json
 
 Copia para el dashboard (Valeria, 17/09/2026): ademas de --salida (que
-sigue usando scripts/assign_auditors.py para la exclusion de tecnicos BMP,
+sigue usando scripts/assign_auditors.py para la exclusion de tecnicos ALFA,
 sin tocar ese default), este script AHORA TAMBIEN guarda una copia
 identica en dashboard/data/formulario_auditoria.json -- Render solo
 publica la carpeta dashboard/ como sitio (ver server/app.py), asi que el
@@ -30,7 +30,7 @@ JSON de --salida (fuera de esa carpeta) nunca llegaba al navegador. El
 dashboard (dashboard/index.html, funcion cargarFormularioAuditoriaLive)
 ahora lee esa copia para refrescar solo el grafico "Auditorias por
 especialista", los KPIs de "Historico y calidad" y el aviso de excluidos
-BMP -- si el archivo no existe todavia o falla la carga, el dashboard se
+ALFA -- si el archivo no existe todavia o falla la carga, el dashboard se
 queda con los datos embebidos de siempre, nunca se rompe por esto.
 
 IMPORTANTE para la tarea programada de la 1pm: la copia nueva
@@ -92,9 +92,9 @@ def unificar_nombres_tecnicos(auditorias: list[dict]) -> None:
         ej. "Perez Juan".
       - mapa_tecnicos_ofsc.json (scraper de OFSC, ver
         scripts/actualizar_mapa_tecnicos.py) trae el nombre completo, a
-        veces con un prefijo de socio pegado adelante, ej. "BMP_PEREZ
+        veces con un prefijo de socio pegado adelante, ej. "ALFA_PEREZ
         LOPEZ JUAN CARLOS" o sin prefijo "PEREZ LOPEZ JUAN CARLOS".
-    Importante: ese prefijo HOME_/BMP_ es el socio con el que OFSC tiene
+    Importante: ese prefijo BETA_/ALFA_ es el socio con el que OFSC tiene
     catalogado al tecnico, y NO tiene por que coincidir con el campo
     'partner' (Partner Auditado) de una auditoria puntual -- son 2 cosas
     distintas (un tecnico de un socio puede quedar registrado auditando
@@ -109,7 +109,7 @@ def unificar_nombres_tecnicos(auditorias: list[dict]) -> None:
     Todo se devuelve en formato "Titulo" (una sola mayuscula inicial por
     palabra) para que se vea igual sin importar como vino de origen.
     """
-    PREFIJOS_SOCIO = ("HOME_", "BMP_")
+    PREFIJOS_SOCIO = ("BETA_", "ALFA_")
 
     def _sin_prefijo(n: str) -> str:
         for p in PREFIJOS_SOCIO:

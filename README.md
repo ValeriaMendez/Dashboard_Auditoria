@@ -1,4 +1,4 @@
-# Bot de asignación de auditorías (NAZCA HOGAR)
+# Bot de asignación de auditorías
 
 > **Versión de demostración para portafolio.** Todos los nombres, direcciones,
 > coordenadas, documentos, órdenes y resultados son ficticios. La información no

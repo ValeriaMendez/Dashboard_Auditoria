@@ -53,7 +53,7 @@ def main():
     # El JSON del dashboard (dashboard/data/latest.json) debe quedar
     # etiquetado con esa misma fecha -- la de las auditorías que trae adentro
     # -- no con la fecha en que corrió el proceso, para que el encabezado del
-    # dashboard ("Equipo NAZCA HOGAR · <fecha>") no diga un día atrás del que
+    # dashboard ("Equipo de Calidad · <fecha>") no diga un día atrás del que
     # en realidad muestra (hallazgo de Valeria, 08/09/2026).
     # DIAS_ADELANTE (01/10/2026): por defecto 1 (agenda de MAÑANA, el uso normal).
     # Con 0 saca la agenda de HOY -- sirve para recuperar el dia cuando la corrida

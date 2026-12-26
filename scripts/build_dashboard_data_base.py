@@ -98,7 +98,7 @@ AUDITORES = {  # OPERADORVALIDACION (en minusculas) -> nombre que usa el dashboa
 
 ESTADO_FINAL = {1: "cancelada", 2: "reprogramada", 3: "fallida", 4: "finalizada", 5: "no terminado"}
 
-PARTNER = {"BMPC": "BMP", "BMP": "BMP", "HOME": "HOME"}
+PARTNER = {"ALFAC": "ALFA", "ALFA": "ALFA", "BETA": "BETA"}
 
 
 def _turno(rango) -> str:
@@ -122,7 +122,7 @@ def _distrito(txt) -> str:
 
 
 def _prefijo_socio_fuera(n: str) -> str:
-    for p in ("HOME_", "BMP_", "BMPC_"):
+    for p in ("BETA_", "ALFA_", "ALFAC_"):
         if n.upper().startswith(p):
             return n[len(p):].strip()
     return n

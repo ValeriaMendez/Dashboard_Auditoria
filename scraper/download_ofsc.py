@@ -41,12 +41,12 @@ descarga el export de actividades del día como .xlsx.
 *** ESTADO (03/09/2026, 3ra corrida): con el fix de arriba, "Recurso" ya
     salió completo, pero el export completo vino con actividades de OTRAS
     carteras mezcladas (BAFI, Field Ops, GPON, PROY_ESPECIALES -- todas
-    hermanas de NAZCA_HOGAR bajo "DOTecnicas") -- sin ningún técnico
-    "BMP_" (formato normal de NAZCA_HOGAR). El filtro "jerárquico" cascadea
+    hermanas de CALIDAD_CAMPO bajo "DOTecnicas") -- sin ningún técnico
+    "ALFA_" (formato normal de CALIDAD_CAMPO). El filtro "jerárquico" cascadea
     desde lo que esté seleccionado en el panel izquierdo (árbol de
     carteras) en ese momento -- si el robot no queda parado en
-    "NAZCA_HOGAR" mismo, trae todo lo de abajo del nodo donde sí esté
-    parado. Se agregó _seleccionar_bucket_nazca_hogar() para hacer clic ahí
+    "CALIDAD_CAMPO" mismo, trae todo lo de abajo del nodo donde sí esté
+    parado. Se agregó _seleccionar_bucket_calidad_campo() para hacer clic ahí
     explícitamente antes de tocar el filtro "Ver" o exportar. ***
 
 *** ESTADO (10/09/2026): Valeria pidió 2 cortes adicionales durante el
@@ -59,15 +59,15 @@ descarga el export de actividades del día como .xlsx.
     mañana. El uso de siempre (run_daily.py, la tarde anterior) sigue igual,
     con dias_adelante=1 por defecto. ***
 
-*** ESTADO (03/09/2026, 4ta corrida): _seleccionar_bucket_nazca_hogar()
-    tiró timeout esperando ver "NAZCA_HOGAR" -- la captura de depuración
+*** ESTADO (03/09/2026, 4ta corrida): _seleccionar_bucket_calidad_campo()
+    tiró timeout esperando ver "CALIDAD_CAMPO" -- la captura de depuración
     mostró que el árbol carga colapsado (queda parado en la raíz, el
     nodo raíz) y solo se ven las carpetas de primer nivel (DOT-Inteligencia
     Operacional / DOTecnicas / Servicios), sin hijos cargados
     todavía (el HTML trae <div class="edt-children toa-hidden"></div>
     vacío). Había que hacer clic primero en la flechita "Ampliar" de
     "DOTecnicas" para que cargue sus hijos (BAFI, Field Ops, GPON,
-    NAZCA_HOGAR, PROY_ESPECIALES) -- recién ahí aparece "NAZCA_HOGAR" para
+    CALIDAD_CAMPO, PROY_ESPECIALES) -- recién ahí aparece "CALIDAD_CAMPO" para
     poder hacer clic. Se agregó ese paso. Pendiente de confirmar en una
     corrida real. ***
 
@@ -165,21 +165,21 @@ def _ir_a_dia(page: Page, dias_adelante: int = 1) -> None:
     celda_objetivo.click()
 
 
-def _seleccionar_bucket_nazca_hogar(page: Page) -> None:
-    """Hace clic en "NAZCA_HOGAR" en el árbol de carteras del panel
+def _seleccionar_bucket_calidad_campo(page: Page) -> None:
+    """Hace clic en "CALIDAD_CAMPO" en el árbol de carteras del panel
     izquierdo de la consola de despacho.
 
     Confirmado por Valeria (03/09/2026): el export automático (ya con el
     filtro "Ver" en Filtros=* + jerárquico, ver _asegurar_filtro_ver) salió
     con actividades de OTRAS carteras mezcladas -- BAFI, Field Ops, GPON,
-    PROY_ESPECIALES, todas hermanas de NAZCA_HOGAR bajo "DOTecnicas" en el
-    árbol -- y ningún técnico con el prefijo "BMP_" (el formato normal de
-    NAZCA_HOGAR). El filtro "jerárquico" cascadea hacia abajo desde lo que
+    PROY_ESPECIALES, todas hermanas de CALIDAD_CAMPO bajo "DOTecnicas" en el
+    árbol -- y ningún técnico con el prefijo "ALFA_" (el formato normal de
+    CALIDAD_CAMPO). El filtro "jerárquico" cascadea hacia abajo desde lo que
     esté seleccionado en ESE momento en el panel izquierdo: si el robot
     queda parado en un nodo más arriba (ej. "DOTecnicas", el padre) en vez
-    de "NAZCA_HOGAR" directamente, trae todo lo de abajo también. Por eso,
+    de "CALIDAD_CAMPO" directamente, trae todo lo de abajo también. Por eso,
     antes de tocar el filtro "Ver" o exportar, hacemos clic en
-    "NAZCA_HOGAR" explícitamente en vez de asumir que ya viene
+    "CALIDAD_CAMPO" explícitamente en vez de asumir que ya viene
     seleccionado por defecto al loguearse.
 
     Confirmado con captura real (03/09/2026, 4ta corrida): el árbol carga
@@ -187,18 +187,18 @@ def _seleccionar_bucket_nazca_hogar(page: Page) -> None:
     carpetas de primer nivel (DOT-Inteligencia Operacional / DOTecnicas /
     Servicios), sin hijos cargados todavía. Hay que hacer clic
     primero en la flechita "Ampliar" de "DOTecnicas" para que cargue sus
-    hijos -- recién ahí aparece "NAZCA_HOGAR" en el DOM.
+    hijos -- recién ahí aparece "CALIDAD_CAMPO" en el DOM.
     """
-    nazca = page.locator("span.rtl-prov-name", has_text="NAZCA_HOGAR").first
-    if nazca.count() == 0 or not nazca.is_visible():
+    calidad = page.locator("span.rtl-prov-name", has_text="CALIDAD_CAMPO").first
+    if calidad.count() == 0 or not calidad.is_visible():
         fila_dotecnicas = page.locator(
             ".edt-row", has=page.locator("span.rtl-prov-name", has_text="DOTecnicas")
         ).first
         fila_dotecnicas.locator(".edt-open").first.click()
-        nazca = page.locator("span.rtl-prov-name", has_text="NAZCA_HOGAR").first
+        calidad = page.locator("span.rtl-prov-name", has_text="CALIDAD_CAMPO").first
 
-    nazca.wait_for(state="visible", timeout=30_000)
-    nazca.click()
+    calidad.wait_for(state="visible", timeout=30_000)
+    calidad.click()
 
 
 def _llenar_campo(locator, texto: str) -> None:
@@ -344,7 +344,7 @@ def descargar(salida: Path, headless: bool = True, timeout_ms: int = 60_000, dia
             # sesiones" / timeout (ver docstring de esa función).
             _completar_login(page, usuario, password)
 
-            # Espera a que cargue la consola de despacho (bucket NAZCA_HOGAR
+            # Espera a que cargue la consola de despacho (bucket CALIDAD_CAMPO
             # ya viene seleccionado por defecto al loguearse, según captura).
             page.wait_for_load_state("networkidle")
 
@@ -361,7 +361,7 @@ def descargar(salida: Path, headless: bool = True, timeout_ms: int = 60_000, dia
             # Confirmado por Valeria (03/09/2026): sin esto, el export del
             # robot trae actividades de otras carteras mezcladas (ver
             # docstring de la función para más detalle).
-            _seleccionar_bucket_nazca_hogar(page)
+            _seleccionar_bucket_calidad_campo(page)
 
             # Pasa al día pedido antes de exportar (por defecto, mañana --
             # así es como Valeria trabaja todos los días: entra, avanza un
@@ -379,7 +379,7 @@ def descargar(salida: Path, headless: bool = True, timeout_ms: int = 60_000, dia
             # "Exportar", que abre un diálogo "Exportación de actividades"
             # con una barra de progreso y dispara la descarga solo al
             # terminar (se ve en el <a id="fileSaveTriggerLink" ...
-            # download="Actividades-NAZCA_HOGAR_01_09_26.xlsx"> del HTML).
+            # download="Actividades-CALIDAD_CAMPO_01_09_26.xlsx"> del HTML).
             #
             # OJO (corregido 03/09/2026 con el error real de una corrida en
             # GitHub Actions): get_by_title("Acciones") solo no alcanza --

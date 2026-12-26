@@ -3,37 +3,37 @@
   "supervisores": [
     {
       "name": "Nicolas Prado",
-      "partner": "HOME",
+      "partner": "BETA",
       "lat": null,
       "lon": null
     },
     {
       "name": "Ivan Montes",
-      "partner": "HOME",
+      "partner": "BETA",
       "lat": null,
       "lon": null
     },
     {
       "name": "Hugo Rivas",
-      "partner": "HOME",
+      "partner": "BETA",
       "lat": null,
       "lon": null
     },
     {
       "name": "Tomas Quiroz",
-      "partner": "BMP",
+      "partner": "ALFA",
       "lat": null,
       "lon": null
     },
     {
       "name": "Emilio Lagos",
-      "partner": "BMP",
+      "partner": "ALFA",
       "lat": null,
       "lon": null
     },
     {
       "name": "Adrian Solis",
-      "partner": "BMP",
+      "partner": "ALFA",
       "lat": null,
       "lon": null
     }

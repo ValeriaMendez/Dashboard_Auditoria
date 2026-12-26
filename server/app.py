@@ -815,8 +815,8 @@ def guardar_ets_nuevos():
     hasta = str(cuerpo.get("hasta") or "").strip()[:10]
     if accion not in ("agregar", "editar", "eliminar") or not (3 <= len(nombre) <= 120):
         return jsonify({"ok": False, "mensaje": "Acción o nombre inválido."}), 400
-    if accion == "agregar" and partner not in ("HOME", "BMP"):
-        return jsonify({"ok": False, "mensaje": "Selecciona el partner HOME o BMP."}), 400
+    if accion == "agregar" and partner not in ("BETA", "ALFA"):
+        return jsonify({"ok": False, "mensaje": "Selecciona el partner BETA o ALFA."}), 400
     if accion == "editar" or (accion == "agregar" and (desde or hasta)):
         try:
             fecha_desde = datetime.strptime(desde, "%Y-%m-%d").date()
@@ -927,7 +927,7 @@ CRITERIOS_SUP_RUTA_LOCAL = DASHBOARD_DIR / "data" / "criterios_supervision.json"
 def _limpiar_et_sup(e: dict, con_motivo: bool = False) -> dict:
     nombre = " ".join(str(e.get("nombre") or "").split())[:120]
     partner = str(e.get("partner") or "").strip().upper()
-    if len(nombre) < 3 or partner not in ("HOME", "BMP"):
+    if len(nombre) < 3 or partner not in ("BETA", "ALFA"):
         raise ValueError("ET o partner inválido")
     out = {"nombre": nombre, "partner": partner}
     if con_motivo:
@@ -966,7 +966,7 @@ def guardar_criterios_supervision():
             if nombre not in SUPERVISORES_NOMBRES or not isinstance(cfg, dict):
                 continue
             partner = str(cfg.get("partner") or "").strip().upper()
-            if partner not in ("HOME", "BMP"):
+            if partner not in ("BETA", "ALFA"):
                 raise ValueError(f"Partner inválido para {nombre}")
             zonas, vistos = [], set()
             for zona in cfg.get("zonas", []):
@@ -1299,7 +1299,7 @@ def bloques_agenda():
             return jsonify({"ok": False, "mensaje": "Completa OT, cliente y ET de B2B (máximo 160 caracteres)."}), 400
         def norm_et(texto):
             texto = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode().upper()
-            return re.sub(r"\s+", " ", re.sub(r"^(BMP|HOME)[_ ]+", "", texto)).strip().split()
+            return re.sub(r"\s+", " ", re.sub(r"^(ALFA|BETA)[_ ]+", "", texto)).strip().split()
         et = norm_et(especialista)
         for nuevo in _leer_ets_nuevos():
             otro = norm_et(str(nuevo.get("nombre", "")))
