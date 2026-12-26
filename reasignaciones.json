@@ -1,0 +1,244 @@
+{
+ "2026-12-02": {
+  "100003662": null,
+  "100020711": "Diego Campos"
+ },
+ "2026-12-03": {
+  "100027618": null,
+  "100038102": "Diego Campos"
+ },
+ "2026-12-04": {
+  "100043151": null,
+  "100063262": "Diego Campos"
+ },
+ "2026-12-05": {
+  "100069428": null,
+  "100086275": "Diego Campos"
+ },
+ "2026-12-07": {
+  "100094264": null,
+  "100104228": "Diego Campos"
+ },
+ "2026-12-10": {
+  "100112857": null,
+  "100126838": "Diego Campos"
+ },
+ "2026-12-11": {
+  "100134764": null,
+  "100144074": "Diego Campos"
+ },
+ "2026-12-12": {
+  "100149460": null,
+  "100185123": "Diego Campos"
+ },
+ "_log": [
+  {
+   "ts": "2026-12-01T18:40:10-05:00",
+   "fecha": "2026-12-02",
+   "origen": "manual",
+   "usuario": "Cuenta principal",
+   "tipo": "reasignada",
+   "ot": "100003662",
+   "cliente": "OLIVER IRENE JAUREGUI",
+   "turno": "AM",
+   "antes": "Diego Campos",
+   "despues": null,
+   "detalle": ""
+  },
+  {
+   "ts": "2026-12-01T18:40:12-05:00",
+   "fecha": "2026-12-02",
+   "origen": "manual",
+   "usuario": "Cuenta principal",
+   "tipo": "reasignada",
+   "ot": "100020711",
+   "cliente": "MARCOS DARIO OROZCO",
+   "turno": "AM",
+   "antes": null,
+   "despues": "Diego Campos",
+   "detalle": ""
+  },
+  {
+   "ts": "2026-12-02T18:40:10-05:00",
+   "fecha": "2026-12-03",
+   "origen": "manual",
+   "usuario": "Cuenta principal",
+   "tipo": "reasignada",
+   "ot": "100027618",
+   "cliente": "LORENA OLIVER ESPARZA",
+   "turno": "AM",
+   "antes": "Diego Campos",
+   "despues": null,
+   "detalle": ""
+  },
+  {
+   "ts": "2026-12-02T18:40:12-05:00",
+   "fecha": "2026-12-03",
+   "origen": "manual",
+   "usuario": "Cuenta principal",
+   "tipo": "reasignada",
+   "ot": "100038102",
+   "cliente": "LORENA MARCOS IGLESIAS",
+   "turno": "AM",
+   "antes": null,
+   "despues": "Diego Campos",
+   "detalle": ""
+  },
+  {
+   "ts": "2026-12-03T18:40:10-05:00",
+   "fecha": "2026-12-04",
+   "origen": "manual",
+   "usuario": "Cuenta principal",
+   "tipo": "reasignada",
+   "ot": "100043151",
+   "cliente": "GABRIELA WILLY UMBERT",
+   "turno": "AM",
+   "antes": "Diego Campos",
+   "despues": null,
+   "detalle": ""
+  },
+  {
+   "ts": "2026-12-03T18:40:12-05:00",
+   "fecha": "2026-12-04",
+   "origen": "manual",
+   "usuario": "Cuenta principal",
+   "tipo": "reasignada",
+   "ot": "100063262",
+   "cliente": "SOFIA RENATO SALCEDO",
+   "turno": "AM",
+   "antes": null,
+   "despues": "Diego Campos",
+   "detalle": ""
+  },
+  {
+   "ts": "2026-12-04T18:40:10-05:00",
+   "fecha": "2026-12-05",
+   "origen": "manual",
+   "usuario": "Cuenta principal",
+   "tipo": "reasignada",
+   "ot": "100069428",
+   "cliente": "DANIELA FERNANDA YUPARI",
+   "turno": "AM",
+   "antes": "Diego Campos",
+   "despues": null,
+   "detalle": ""
+  },
+  {
+   "ts": "2026-12-04T18:40:12-05:00",
+   "fecha": "2026-12-05",
+   "origen": "manual",
+   "usuario": "Cuenta principal",
+   "tipo": "reasignada",
+   "ot": "100086275",
+   "cliente": "FERNANDA CARLA TAFUR",
+   "turno": "AM",
+   "antes": null,
+   "despues": "Diego Campos",
+   "detalle": ""
+  },
+  {
+   "ts": "2026-12-06T18:40:10-05:00",
+   "fecha": "2026-12-07",
+   "origen": "manual",
+   "usuario": "Cuenta principal",
+   "tipo": "reasignada",
+   "ot": "100094264",
+   "cliente": "VICTORIA YOLANDA NUNEZ",
+   "turno": "AM",
+   "antes": "Diego Campos",
+   "despues": null,
+   "detalle": ""
+  },
+  {
+   "ts": "2026-12-06T18:40:12-05:00",
+   "fecha": "2026-12-07",
+   "origen": "manual",
+   "usuario": "Cuenta principal",
+   "tipo": "reasignada",
+   "ot": "100104228",
+   "cliente": "DANIELA NATALIA QUINTERO",
+   "turno": "AM",
+   "antes": null,
+   "despues": "Diego Campos",
+   "detalle": ""
+  },
+  {
+   "ts": "2026-12-09T18:40:10-05:00",
+   "fecha": "2026-12-10",
+   "origen": "manual",
+   "usuario": "Cuenta principal",
+   "tipo": "reasignada",
+   "ot": "100112857",
+   "cliente": "DARIO BEATRIZ FIERRO",
+   "turno": "AM",
+   "antes": "Diego Campos",
+   "despues": null,
+   "detalle": ""
+  },
+  {
+   "ts": "2026-12-09T18:40:12-05:00",
+   "fecha": "2026-12-10",
+   "origen": "manual",
+   "usuario": "Cuenta principal",
+   "tipo": "reasignada",
+   "ot": "100126838",
+   "cliente": "ANDREA ELISA OROZCO",
+   "turno": "AM",
+   "antes": null,
+   "despues": "Diego Campos",
+   "detalle": ""
+  },
+  {
+   "ts": "2026-12-10T18:40:10-05:00",
+   "fecha": "2026-12-11",
+   "origen": "manual",
+   "usuario": "Cuenta principal",
+   "tipo": "reasignada",
+   "ot": "100134764",
+   "cliente": "DANIELA OLIVER CASTANEDA",
+   "turno": "AM",
+   "antes": "Diego Campos",
+   "despues": null,
+   "detalle": ""
+  },
+  {
+   "ts": "2026-12-10T18:40:12-05:00",
+   "fecha": "2026-12-11",
+   "origen": "manual",
+   "usuario": "Cuenta principal",
+   "tipo": "reasignada",
+   "ot": "100144074",
+   "cliente": "LORENA MARCOS CARPIO",
+   "turno": "AM",
+   "antes": null,
+   "despues": "Diego Campos",
+   "detalle": ""
+  },
+  {
+   "ts": "2026-12-11T18:40:10-05:00",
+   "fecha": "2026-12-12",
+   "origen": "manual",
+   "usuario": "Cuenta principal",
+   "tipo": "reasignada",
+   "ot": "100149460",
+   "cliente": "ALONSO DARIO ZARATE",
+   "turno": "AM",
+   "antes": "Diego Campos",
+   "despues": null,
+   "detalle": ""
+  },
+  {
+   "ts": "2026-12-11T18:40:12-05:00",
+   "fecha": "2026-12-12",
+   "origen": "manual",
+   "usuario": "Cuenta principal",
+   "tipo": "reasignada",
+   "ot": "100185123",
+   "cliente": "MARCOS TERESA IGLESIAS",
+   "turno": "AM",
+   "antes": null,
+   "despues": "Diego Campos",
+   "detalle": ""
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+name: Proceso diario de auditorías
+
+on:
+    # 23:15 UTC = 18:15 hora de Lima (UTC-5), de domingo a viernes.
+    # Confirmado por Valeria (03/09/2026): OFSC recién asigna el "Recurso"
+    # (el técnico) a las 6pm -- antes de eso, el export trae la cola
+    # ("NAZCA_HOGAR") en vez del técnico. Se corre 15 min después de las
+    # 6pm en vez de justo a las 6pm en punto, para no chocar con el
+    # momento exacto en que OFSC hace la asignación.
+    # Si cambia la hora de corte, ajusta "23:15" (UTC = hora Lima + 5).
+    #
+    # Días de la semana (08/09/2026): las auditorías son de lunes a sábado
+    # (confirmado por Valeria) -- este workflow corre la TARDE ANTERIOR a
+    # cada día de auditoría, porque arma la agenda de "mañana" (ver
+    # scraper/download_ofsc.py). Para dejar lista la agenda del lunes hace
+    # falta correr el domingo en la noche, así que va de domingo(0) a
+    # viernes(5) -- se salta el sábado en la noche porque el domingo no es
+    # día de auditoría y no hace falta agenda para él.
+  workflow_dispatch:
+    inputs:
+      dias_adelante:
+        description: "0 = agenda de HOY, 1 = agenda de MAÑANA (normal)"
+        default: "1"
+      forzar:
+        description: "no (normal) = si la agenda de esa fecha ya tiene cambios manuales, NO se toca. si = regenerarla igual."
+        default: "no"
+jobs:
+  ejecutar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write  # necesario para que el paso "Subir datos al repo" pueda hacer push
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias
+        timeout-minutes: 15
+        run: |
+          pip install -r requirements.txt
+          # 26/10/2026: el paso fallaba porque "playwright install --with-deps" se colgaba bajando
+          # fuentes por apt; al matarlo por timeout, su apt-get quedaba vivo y bloqueaba los
+          # reintentos ("Could not get lock /var/lib/dpkg/lock-frontend"). Ahora: 1) apt espera el
+          # bloqueo hasta 5 min en vez de fallar; 2) se instala solo Chromium (sin apt); 3) si
+          # Chromium no abre por falta de librerias del sistema, recien ahi se instalan con apt.
+          echo 'DPkg::Lock::Timeout "300";' | sudo tee /etc/apt/apt.conf.d/99lock-timeout >/dev/null
+          ok=0
+          for i in 1 2 3; do
+            timeout 300 playwright install chromium && ok=1 && break
+            echo "Intento $i falló o se colgó; reintentando..."
+            sleep 10
+          done
+          [ "$ok" = 1 ] || exit 1
+          if ! python -c "from playwright.sync_api import sync_playwright as s; p=s().start(); b=p.chromium.launch(); b.close(); p.stop()"; then
+            echo "Chromium no abre: faltan librerías del sistema; instalándolas..."
+            timeout 600 playwright install-deps chromium
+          fi
+
+      - name: Correr el proceso del día
+        env:
+          OFSC_URL: ${{ secrets.OFSC_URL }}
+          OFSC_USERNAME: ${{ secrets.OFSC_USERNAME }}
+          OFSC_PASSWORD: ${{ secrets.OFSC_PASSWORD }}
+          CUTOFF_HOUR_LIMA: "18"
+          DIAS_ADELANTE: ${{ github.event.inputs.dias_adelante || '1' }}
+        run: python scraper/run_daily.py
+
+      - name: Proteger cambios manuales (candado) y anotar en el registro
+        # Valeria, 20/10/2026: despues de que ella hace cambios manuales NADA automatico debe
+        # tocar esa asignacion. Se compara contra lo que YA esta publicado en el repo (version
+        # mas fresca, no la del inicio de la corrida) y, si esa fecha tiene cambios manuales,
+        # se descarta la asignacion recien generada. Ver scripts/proteger_asignacion.py.
+        # Este paso NO toca reasignaciones.json (solo lo lee).
+        if: always()
+        env:
+          FORZAR: ${{ github.event.inputs.forzar || 'no' }}
+        run: |
+          git fetch origin main || true
+          git show origin/main:dashboard/data/latest.json > /tmp/latest_publicado.json 2>/dev/null || echo '{}' > /tmp/latest_publicado.json
+          git show origin/main:dashboard/data/reasignaciones.json > /tmp/reasig_publicadas.json 2>/dev/null || echo '{}' > /tmp/reasig_publicadas.json
+          git show origin/main:dashboard/data/log_motor.json > dashboard/data/log_motor.json 2>/dev/null || true
+          EXTRA=""
+          [ "$FORZAR" = "si" ] && EXTRA="--forzar"
+          python scripts/proteger_asignacion.py --previo /tmp/latest_publicado.json --reasignaciones /tmp/reasig_publicadas.json --nuevo dashboard/data/latest.json --log dashboard/data/log_motor.json $EXTRA
+
+      - name: Subir datos al repo (latest.json + mapa de técnicos)
+        # Deja el resultado del día como JSON en el propio repo, commiteado con
+        # el GITHUB_TOKEN que ya trae el workflow (no hace falta ningún secret
+        # nuevo). dashboard/data/latest.json es lo que lee la automatización
+        # del dashboard para actualizarse solo, sin que Valeria tenga que
+        # mandar el archivo (automatización pedida el 07/09/2026).
+        # data/output/mapa_tecnicos_ofsc.json (07/09/2026) acumula día a día
+        # Orden de trabajo -> técnico -- reemplaza a Base_OFSC.xlsx (un
+        # archivo que alguien tenía que mantener actualizado a mano) para que
+        # el cruce de Recurso/Grupo del Formulario de Auditoría no dependa de
+        # nadie. Si el scraper falló y no se generó ninguno de los dos, este
+        # paso no hace nada.
+        if: always()
+        run: |
+          git config user.name "entel-audit-bot"
+          git config user.email "actions@github.com"
+          git add dashboard/data/latest.json dashboard/data/log_motor.json data/output/mapa_tecnicos_ofsc.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "data: actualizar latest.json y mapa de técnicos ($(date -u +%F))"
+                        for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break || sleep 5; done
+          else
+            echo "Sin cambios que commitear."
+          fi
+
+      - name: Guardar el resultado del día
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: asignacion-del-dia
+          path: data/output/*.xlsx
+          retention-days: 90
+
+      - name: Guardar captura de depuración si falla
+        # Si download_ofsc.py falla, guarda una captura de pantalla + el
+        # HTML de la página en el momento del error (ver _guardar_debug en
+        # scraper/download_ofsc.py) -- así se puede ver exactamente en qué
+        # pantalla se quedó (login, MFA, consola de despacho, etc.) sin
+        # tener que adivinar. Si no falla, estos archivos no existen y este
+        # paso no sube nada (if-no-files-found: ignore).
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-captura-error
+          path: |
+            data/output/debug_screenshot.png
+            data/output/debug_page.html
+          if-no-files-found: ignore
+          retention-days: 14

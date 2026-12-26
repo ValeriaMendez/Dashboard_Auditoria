@@ -1,0 +1,25 @@
+{
+  "_instrucciones": "Nombres y ubicaciones ficticios (datos de demostración).",
+  "auditores": [
+    {
+      "nombre": "Mateo Rojas",
+      "lat": -12.08173,
+      "lon": -77.08319
+    },
+    {
+      "nombre": "Bruno Salas",
+      "lat": -12.14418,
+      "lon": -76.9929
+    },
+    {
+      "nombre": "Diego Campos",
+      "lat": -12.1241,
+      "lon": -77.02476
+    },
+    {
+      "nombre": "Lucas Paredes",
+      "lat": -12.09166,
+      "lon": -77.06809
+    }
+  ]
+}

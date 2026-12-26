@@ -1,0 +1,9 @@
+{
+  "_instrucciones": "Copia este archivo como auditores.json y reemplaza lat/lon por la ubicación REAL de cada auditor (su punto de partida en la mañana). El orden de la lista importa: el primer auditor de la lista tiene prioridad para elegir la actividad AM más cercana si dos auditores están cerca de la misma zona.",
+  "auditores": [
+    { "nombre": "Auditor 1 (EJEMPLO - reemplazar)", "lat": -12.1211, "lon": -77.0290 },
+    { "nombre": "Auditor 2 (EJEMPLO - reemplazar)", "lat": -12.0464, "lon": -77.0428 },
+    { "nombre": "Auditor 3 (EJEMPLO - reemplazar)", "lat": -12.0931, "lon": -76.9986 },
+    { "nombre": "Auditor 4 (EJEMPLO - reemplazar)", "lat": -12.1750, "lon": -77.0220 }
+  ]
+}

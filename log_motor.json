@@ -1,0 +1,108 @@
+{
+ "eventos": [
+  {
+   "ts": "2026-12-01T18:12:09-05:00",
+   "fecha": "2026-12-02",
+   "origen": "motor",
+   "usuario": "Proceso automático",
+   "tipo": "generada",
+   "ot": "",
+   "cliente": "",
+   "turno": "",
+   "antes": null,
+   "despues": null,
+   "detalle": "Asignación generada por el proceso: 24 de 47 actividades con auditor."
+  },
+  {
+   "ts": "2026-12-02T18:12:01-05:00",
+   "fecha": "2026-12-03",
+   "origen": "motor",
+   "usuario": "Proceso automático",
+   "tipo": "generada",
+   "ot": "",
+   "cliente": "",
+   "turno": "",
+   "antes": null,
+   "despues": null,
+   "detalle": "Asignación generada por el proceso: 24 de 34 actividades con auditor."
+  },
+  {
+   "ts": "2026-12-03T18:12:04-05:00",
+   "fecha": "2026-12-04",
+   "origen": "motor",
+   "usuario": "Proceso automático",
+   "tipo": "generada",
+   "ot": "",
+   "cliente": "",
+   "turno": "",
+   "antes": null,
+   "despues": null,
+   "detalle": "Asignación generada por el proceso: 22 de 51 actividades con auditor."
+  },
+  {
+   "ts": "2026-12-04T18:12:08-05:00",
+   "fecha": "2026-12-05",
+   "origen": "motor",
+   "usuario": "Proceso automático",
+   "tipo": "generada",
+   "ot": "",
+   "cliente": "",
+   "turno": "",
+   "antes": null,
+   "despues": null,
+   "detalle": "Asignación generada por el proceso: 24 de 49 actividades con auditor."
+  },
+  {
+   "ts": "2026-12-06T18:12:07-05:00",
+   "fecha": "2026-12-07",
+   "origen": "motor",
+   "usuario": "Proceso automático",
+   "tipo": "generada",
+   "ot": "",
+   "cliente": "",
+   "turno": "",
+   "antes": null,
+   "despues": null,
+   "detalle": "Asignación generada por el proceso: 24 de 49 actividades con auditor."
+  },
+  {
+   "ts": "2026-12-09T18:12:06-05:00",
+   "fecha": "2026-12-10",
+   "origen": "motor",
+   "usuario": "Proceso automático",
+   "tipo": "generada",
+   "ot": "",
+   "cliente": "",
+   "turno": "",
+   "antes": null,
+   "despues": null,
+   "detalle": "Asignación generada por el proceso: 20 de 42 actividades con auditor."
+  },
+  {
+   "ts": "2026-12-10T18:12:04-05:00",
+   "fecha": "2026-12-11",
+   "origen": "motor",
+   "usuario": "Proceso automático",
+   "tipo": "generada",
+   "ot": "",
+   "cliente": "",
+   "turno": "",
+   "antes": null,
+   "despues": null,
+   "detalle": "Asignación generada por el proceso: 24 de 33 actividades con auditor."
+  },
+  {
+   "ts": "2026-12-11T18:12:00-05:00",
+   "fecha": "2026-12-12",
+   "origen": "motor",
+   "usuario": "Proceso automático",
+   "tipo": "generada",
+   "ot": "",
+   "cliente": "",
+   "turno": "",
+   "antes": null,
+   "despues": null,
+   "detalle": "Asignación generada por el proceso: 24 de 78 actividades con auditor."
+  }
+ ]
+}

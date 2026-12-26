@@ -1,0 +1,92 @@
+{
+ "supervisores": {
+  "Nicolas Prado": {
+   "partner": "HOME",
+   "zonas": [
+    "Los Olivos",
+    "San Martín de Porres",
+    "Callao"
+   ]
+  },
+  "Ivan Montes": {
+   "partner": "HOME",
+   "zonas": [
+    "Cercado de Lima",
+    "Breña",
+    "Pueblo Libre",
+    "Lince"
+   ]
+  },
+  "Hugo Rivas": {
+   "partner": "HOME",
+   "zonas": [
+    "San Miguel",
+    "Magdalena del Mar",
+    "Jesús María",
+    "Bellavista"
+   ]
+  },
+  "Tomas Quiroz": {
+   "partner": "BMP",
+   "zonas": [
+    "Ate",
+    "La Molina",
+    "San Borja"
+   ]
+  },
+  "Emilio Lagos": {
+   "partner": "BMP",
+   "zonas": [
+    "Santiago de Surco",
+    "Chorrillos",
+    "Villa El Salvador",
+    "Barranco"
+   ]
+  },
+  "Adrian Solis": {
+   "partner": "BMP",
+   "zonas": [
+    "Miraflores",
+    "San Isidro",
+    "Surquillo",
+    "San Luis"
+   ]
+  }
+ },
+ "desempeno_bajo": [
+  {
+   "nombre": "Maldonado Abel",
+   "partner": "BMP",
+   "desde": "2026-12-07",
+   "hasta": "2026-12-12"
+  },
+  {
+   "nombre": "Galindo Marcelo",
+   "partner": "BMP",
+   "desde": "2026-12-07",
+   "hasta": "2026-12-12"
+  },
+  {
+   "nombre": "Delgadillo Ramiro",
+   "partner": "BMP",
+   "desde": "2026-12-07",
+   "hasta": "2026-12-12"
+  },
+  {
+   "nombre": "Barrientos Ismael",
+   "partner": "BMP",
+   "desde": "2026-12-07",
+   "hasta": "2026-12-12"
+  },
+  {
+   "nombre": "Espinar Abel",
+   "partner": "BMP",
+   "desde": "2026-12-07",
+   "hasta": "2026-12-12"
+  }
+ ],
+ "criticos_manuales": [],
+ "tmo_alto": [],
+ "actualizado": "2026-12-07T09:00:00-05:00",
+ "por": "admin_demo"
+}

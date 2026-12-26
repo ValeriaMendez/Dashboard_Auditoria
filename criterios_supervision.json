@@ -1,0 +1,30 @@
+{
+ "supervisores": {
+  "Nicolas Prado": {
+   "partner": "HOME",
+   "zonas": []
+  },
+  "Ivan Montes": {
+   "partner": "HOME",
+   "zonas": []
+  },
+  "Hugo Rivas": {
+   "partner": "HOME",
+   "zonas": []
+  },
+  "Tomas Quiroz": {
+   "partner": "BMP",
+   "zonas": []
+  },
+  "Emilio Lagos": {
+   "partner": "BMP",
+   "zonas": []
+  },
+  "Adrian Solis": {
+   "partner": "BMP",
+   "zonas": []
+  }
+ },
+ "criticos_manuales": [],
+ "tmo_alto": []
+}

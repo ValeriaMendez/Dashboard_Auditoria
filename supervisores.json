@@ -1,0 +1,41 @@
+{
+  "_ayuda": "Pon la latitud y longitud de la base de cada supervisor (ej. copiadas de Google Maps con clic derecho). Usa punto decimal y numeros negativos, sin comillas. Ejemplo: \"lat\": -12.0464, \"lon\": -77.0428",
+  "supervisores": [
+    {
+      "name": "Nicolas Prado",
+      "partner": "HOME",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "name": "Ivan Montes",
+      "partner": "HOME",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "name": "Hugo Rivas",
+      "partner": "HOME",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "name": "Tomas Quiroz",
+      "partner": "BMP",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "name": "Emilio Lagos",
+      "partner": "BMP",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "name": "Adrian Solis",
+      "partner": "BMP",
+      "lat": null,
+      "lon": null
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+ "zonas": {
+  "Mateo Rojas": [
+   "San Miguel",
+   "Pueblo Libre",
+   "Breña",
+   "Cercado de Lima",
+   "Los Olivos",
+   "San Martín de Porres"
+  ],
+  "Bruno Salas": [
+   "Santiago de Surco",
+   "Barranco",
+   "Chorrillos",
+   "Villa El Salvador",
+   "La Molina",
+   "Ate"
+  ],
+  "Diego Campos": [
+   "Miraflores",
+   "San Isidro",
+   "San Borja",
+   "Surquillo",
+   "Lince",
+   "San Luis"
+  ],
+  "Lucas Paredes": [
+   "Magdalena del Mar",
+   "Jesús María",
+   "Callao",
+   "Bellavista",
+   "La Perla",
+   "San Juan de Lurigancho"
+  ]
+ },
+ "restricciones": {
+  "Mateo Rojas": [
+   "Chorrillos",
+   "Villa El Salvador"
+  ],
+  "Bruno Salas": [
+   "Callao",
+   "Los Olivos"
+  ],
+  "Diego Campos": [
+   "Ate",
+   "San Martín de Porres"
+  ],
+  "Lucas Paredes": [
+   "Villa El Salvador",
+   "La Molina"
+  ]
+ },
+ "actualizado": "2026-12-01T09:00:00-05:00",
+ "por": "admin_demo"
+}

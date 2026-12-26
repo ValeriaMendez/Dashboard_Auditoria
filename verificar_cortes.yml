@@ -1,0 +1,88 @@
+name: Cortes AM y mediodía (auditorías canceladas/suspendidas)
+
+on:
+  schedule:
+    # 8:30am y 12:00pm hora de Lima (UTC-5) = 13:30 y 17:00 UTC.
+    # Corre de lunes a sábado (mismos días de auditoría que el proceso
+    # principal, ver .github/workflows/daily.yml).
+    #
+    # Pedido de Valeria (10/09/2026): "necesito que tenga un corte AM y uno
+    # a medio dia en la que actualice en caso encuentre alguna orden
+    # asignada o reasignada que esté cancelada o suspendida" -- revisa si
+    # alguna actividad YA asignada o reasignada apareció cancelada/suspendida
+    # en OFSC después de armada la agenda de la tarde anterior, y si es así
+    # la reasigna sola a la actividad disponible más cercana del mismo turno
+    # (ver scraper/verificar_cortes.py -- no toca nada más).
+    - cron: "30 13 * * 1-6"
+    - cron: "0 17 * * 1-6"
+  workflow_dispatch: {}   # permite correrlo manualmente desde la pestaña "Actions"
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write  # necesario para que el paso "Subir reasignaciones" pueda hacer push
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias
+        timeout-minutes: 15
+        run: |
+          pip install -r requirements.txt
+          # 26/10/2026: el paso fallaba porque "playwright install --with-deps" se colgaba bajando
+          # fuentes por apt; al matarlo por timeout, su apt-get quedaba vivo y bloqueaba los
+          # reintentos ("Could not get lock /var/lib/dpkg/lock-frontend"). Ahora: 1) apt espera el
+          # bloqueo hasta 5 min en vez de fallar; 2) se instala solo Chromium (sin apt); 3) si
+          # Chromium no abre por falta de librerias del sistema, recien ahi se instalan con apt.
+          echo 'DPkg::Lock::Timeout "300";' | sudo tee /etc/apt/apt.conf.d/99lock-timeout >/dev/null
+          ok=0
+          for i in 1 2 3; do
+            timeout 300 playwright install chromium && ok=1 && break
+            echo "Intento $i falló o se colgó; reintentando..."
+            sleep 10
+          done
+          [ "$ok" = 1 ] || exit 1
+          if ! python -c "from playwright.sync_api import sync_playwright as s; p=s().start(); b=p.chromium.launch(); b.close(); p.stop()"; then
+            echo "Chromium no abre: faltan librerías del sistema; instalándolas..."
+            timeout 600 playwright install-deps chromium
+          fi
+
+      - name: Verificar canceladas/suspendidas y reasignar
+        env:
+          OFSC_URL: ${{ secrets.OFSC_URL }}
+          OFSC_USERNAME: ${{ secrets.OFSC_USERNAME }}
+          OFSC_PASSWORD: ${{ secrets.OFSC_PASSWORD }}
+        run: python scraper/verificar_cortes.py
+
+      - name: Subir reasignaciones y estados al repo si hubo cambios
+        if: always()
+        run: |
+          git config user.name "entel-audit-bot"
+          git config user.email "actions@github.com"
+          git add dashboard/data/estados.json dashboard/data/especialistas.json dashboard/data/nuevas_ordenes.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "data: corte $(date -u +%H:%M) UTC -- actualizar estados/reasignaciones"
+            echo "--- archivos con cambios sin guardar:"; git status --short || true
+            git stash || true
+            for i in 1 2 3; do git pull --no-rebase -X ours --no-edit origin main && git push && break || sleep 5; done
+          else
+            echo "Sin cambios que commitear."
+          fi
+
+      - name: Guardar captura de depuración si falla
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-captura-corte
+          path: |
+            data/output/debug_screenshot.png
+            data/output/debug_page.html
+          if-no-files-found: ignore
+          retention-days: 14
