@@ -63,7 +63,7 @@ ESTADOS = {
     "reprogramado": "reprogramada", "reprogramada": "reprogramada",
 }
 ESTADOS_NO_VIVOS = {"cancelada"}
-RE_TECNICO = re.compile(r"^(HOME|BMPC?)_", re.I)   # "BMP_APELLIDO NOMBRE": ya tiene tecnico; "HOME Norte"/"NAZCA_HOGAR" = cola
+RE_TECNICO = re.compile(r"^(BETA|ALFAC?)_", re.I)   # "ALFA_APELLIDO NOMBRE": ya tiene tecnico; "BETA Norte"/"CALIDAD_CAMPO" = cola
 CONECTORES = {"de", "del", "la", "las", "los", "el", "y"}
 
 
@@ -339,7 +339,7 @@ def resumen_a_log(r, fecha):
     log(f"Turnos {r['turnos']} | estados {r['estados']}")
     if r["filas_salida"]:
         pct = r["con_tecnico"] / r["filas_salida"]
-        log(f"Con tecnico asignado (BMP_/HOME_): {r['con_tecnico']} de {r['filas_salida']} ({pct:.0%})")
+        log(f"Con tecnico asignado (ALFA_/BETA_): {r['con_tecnico']} de {r['filas_salida']} ({pct:.0%})")
 
 
 def main(argv=None):
@@ -353,7 +353,7 @@ def main(argv=None):
     p.add_argument("--hoja", default=None, help="nombre de la hoja (por defecto la primera)")
     p.add_argument("--max-antiguedad-min", type=int, default=60, help="si el archivo es mas viejo, error 2 (0 = no revisar)")
     p.add_argument("--esperar-min", type=int, default=0, help="minutos que espera a que salga una version mas nueva antes de fallar")
-    p.add_argument("--min-pct-tecnico", type=float, default=0.0, help="0-1: si menos de este %% de la agenda tiene tecnico (BMP_/HOME_), error 2")
+    p.add_argument("--min-pct-tecnico", type=float, default=0.0, help="0-1: si menos de este %% de la agenda tiene tecnico (ALFA_/BETA_), error 2")
     p.add_argument("--excluir-ot", default="", help="OT separadas por coma")
     a = p.parse_args(argv)
 

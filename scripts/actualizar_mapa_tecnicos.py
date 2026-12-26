@@ -69,10 +69,10 @@ def actualizar(ruta_entrada: str, fecha: str, ruta_mapa: str) -> None:
         especialista = str(especialista).strip()
         # OFSC recien asigna el tecnico real a las 6pm (aclarado por Valeria,
         # 03/09/2026) -- antes de eso el campo trae el nombre de la cola
-        # ("NAZCA_HOGAR"). run_daily.py corre a las 18:15 Lima, despues de
+        # ("CALIDAD_CAMPO"). run_daily.py corre a las 18:15 Lima, despues de
         # ese corte, asi que en el uso normal esto no deberia pasar -- pero
         # se descarta por las dudas para no ensuciar el mapa acumulado.
-        if especialista.upper() == "NAZCA_HOGAR":
+        if especialista.upper() == "CALIDAD_CAMPO":
             continue
 
         anterior = mapa.get(ot)

@@ -1,27 +1,27 @@
 {
  "supervisores": {
   "Nicolas Prado": {
-   "partner": "HOME",
+   "partner": "BETA",
    "zonas": []
   },
   "Ivan Montes": {
-   "partner": "HOME",
+   "partner": "BETA",
    "zonas": []
   },
   "Hugo Rivas": {
-   "partner": "HOME",
+   "partner": "BETA",
    "zonas": []
   },
   "Tomas Quiroz": {
-   "partner": "BMP",
+   "partner": "ALFA",
    "zonas": []
   },
   "Emilio Lagos": {
-   "partner": "BMP",
+   "partner": "ALFA",
    "zonas": []
   },
   "Adrian Solis": {
-   "partner": "BMP",
+   "partner": "ALFA",
    "zonas": []
   }
  },

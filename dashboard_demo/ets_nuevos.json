@@ -2,7 +2,7 @@
  "ets": [
   {
    "nombre": "Fajardo Valentin",
-   "partner": "BMP",
+   "partner": "ALFA",
    "agregado": "2026-12-01T09:15:00-05:00",
    "desde": "2026-12-01",
    "hasta": "2026-12-12",
@@ -10,7 +10,7 @@
   },
   {
    "nombre": "Sandoval Xavier",
-   "partner": "BMP",
+   "partner": "ALFA",
    "agregado": "2026-12-02T09:15:00-05:00",
    "desde": "2026-12-01",
    "hasta": "2026-12-12",
@@ -18,7 +18,7 @@
   },
   {
    "nombre": "Villarreal Sergio",
-   "partner": "BMP",
+   "partner": "ALFA",
    "agregado": "2026-12-03T09:15:00-05:00",
    "desde": "2026-12-01",
    "hasta": "2026-12-12",
@@ -26,7 +26,7 @@
   },
   {
    "nombre": "Zambrano Sergio",
-   "partner": "BMP",
+   "partner": "ALFA",
    "agregado": "2026-12-04T09:15:00-05:00",
    "desde": "2026-12-01",
    "hasta": "2026-12-12",
@@ -34,7 +34,7 @@
   },
   {
    "nombre": "Tejero Fabian",
-   "partner": "HOME",
+   "partner": "BETA",
    "agregado": "2026-12-01T09:15:00-05:00",
    "desde": "2026-12-01",
    "hasta": "2026-12-12",
@@ -42,7 +42,7 @@
   },
   {
    "nombre": "Albornoz Sergio",
-   "partner": "HOME",
+   "partner": "BETA",
    "agregado": "2026-12-02T09:15:00-05:00",
    "desde": "2026-12-01",
    "hasta": "2026-12-12",
@@ -50,7 +50,7 @@
   },
   {
    "nombre": "Olazabal Abel",
-   "partner": "HOME",
+   "partner": "BETA",
    "agregado": "2026-12-03T09:15:00-05:00",
    "desde": "2026-12-01",
    "hasta": "2026-12-12",
@@ -58,7 +58,7 @@
   },
   {
    "nombre": "Navarrete Benjamin",
-   "partner": "HOME",
+   "partner": "BETA",
    "agregado": "2026-12-04T09:15:00-05:00",
    "desde": "2026-12-01",
    "hasta": "2026-12-12",

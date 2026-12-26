@@ -18,7 +18,7 @@ services:
   # Sitio del dashboard, protegido con usuario/contraseña (ver server/app.py)
   # (los datos publicados son ficticios).
   - type: web
-    name: entel-audit-dashboard
+    name: pulse-audit-dashboard
     env: python
     plan: free
     autoDeploy: true
@@ -40,7 +40,7 @@ services:
 # Render, este es el bloque que se usaba antes (queda de referencia):
 #
 # - type: cron
-#   name: entel-audit-daily
+#   name: audit-daily
 #   env: python
 #   plan: starter
 #   schedule: "0 23 * * 1-5"

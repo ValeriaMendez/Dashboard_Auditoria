@@ -6,8 +6,8 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="repla
 """
 generar_informes.py  v3
 =======================
-Genera informes .docx de auditoria Entel siguiendo el formato del
-Informe_Auditoria_ENTEL_v2.docx:
+Genera informes .docx de auditoria siguiendo el formato del
+Informe_Auditoria_v2.docx:
   - Cabecera con logo/numero de orden
   - Tabla de datos generales
   - Banner resultado (verde/rojo)
@@ -64,9 +64,9 @@ CARPETA_EVIDENCIAS_LOCAL = r"C:\Users\usuario\OneDrive\QA - Formulario Auditoria
 PREFIJO_URL_SHAREPOINT = "/sites/QA/Documentos compartidos/Apps/Microsoft Forms/Formulario Auditoria"
 
 # Logo que se muestra en la cabecera del informe. Coloca el archivo
-# "logo_entel.png" en esta misma carpeta (junto al script); si no existe,
-# el informe cae de vuelta al texto "ENTEL PERU".
-LOGO_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logo_entel.png")
+# "logo_empresa.png" en esta misma carpeta (junto al script); si no existe,
+# el informe cae de vuelta al texto "DASHBOARD DE AUDITORÍA".
+LOGO_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logo_empresa.png")
 
 def _base_columna(col):
     """Normaliza un encabezado para poder comparar/fusionar duplicados:
@@ -229,7 +229,7 @@ def leer_formulario_completo(ruta_formulario):
 # agrego la pregunta 18 el 01/09/2026, la traduccion de REMAP_PREGUNTA para
 # las preguntas 17 en adelante quedo desactualizada (nunca se toco), y eso
 # hizo que "critico" cayera en preguntas equivocadas -- confirmado
-# comparando contra la infografia oficial "Hallazgos Criticos" de Entel: en
+# comparando contra la infografia oficial "Hallazgos Criticos" de la empresa: en
 # el dashboard aparecian como criticos hallazgos como "labores internas
 # ordenadas", "etiquetado" o "puntualidad" (ninguno de los 8 puntos reales),
 # mientras que preguntas que SI son criticas (escalera, documentacion
@@ -253,7 +253,7 @@ MODULOS = [
 
 # Preguntas criticas — generan descalificacion automatica si No Cumple.
 # Numeracion REAL del Excel actual (hoja "Data1", 1-39). Validado 28/09/2026
-# contra la infografia oficial "Hallazgos Criticos" de Entel, punto por
+# contra la infografia oficial "Hallazgos Criticos" de la empresa, punto por
 # punto (texto Y numero de pregunta coinciden exactamente con las 8):
 #   4  = Arnes disponible para trabajos en altura
 #   8  = Documentacion vehicular vigente
@@ -277,7 +277,7 @@ NO_APLICA  = "No Aplica"
 ETIQUETAS_FOTO = {
     1:"Registro OFSC", 2:"EPPs completos",
     3:"ATS y PETAR", 4:"Arnes de seguridad (CRITICA)",
-    5:"Equipos proteccion solar", 6:"Logotipos ENTEL en vehiculo",
+    5:"Equipos proteccion solar", 6:"Logotipos de la empresa en vehiculo",
     7:"Caracteristicas del vehiculo",
     8:"Documentacion vigente", 9:"Condiciones esteticas",
     10:"Luces, bocina y cinturones", 11:"Seguridad fisica (llantas, parabrisas)",
@@ -845,9 +845,9 @@ def generar_informe(row, col_map, carpeta_salida, carpeta_fotos=None):
             rlogo = pl.add_run()
             rlogo.add_picture(LOGO_PATH, height=Cm(0.9))
         except Exception:
-            run(pl,"ENTEL PERU",bold=True,color=C_BLUE,pt=13)
+            run(pl,"DASHBOARD DE AUDITORÍA",bold=True,color=C_BLUE,pt=13)
     else:
-        run(pl,"ENTEL PERU",bold=True,color=C_BLUE,pt=13)
+        run(pl,"DASHBOARD DE AUDITORÍA",bold=True,color=C_BLUE,pt=13)
     run(pl,"",color=C_DARK,pt=10)
     pr = cr.paragraphs[0]
     pr.alignment = WD_ALIGN_PARAGRAPH.RIGHT
@@ -860,7 +860,7 @@ def generar_informe(row, col_map, carpeta_salida, carpeta_fotos=None):
     run(tp,f"INFORME DE AUDITORIA DE {tipo_act.upper()}",bold=True,color=C_BLUE,pt=15)
     sp = doc.add_paragraph()
     sp.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    run(sp,"Entel Peru  —  Calidad y Auditoría de Campo",italic=True,color=C_GRAY,pt=10)
+    run(sp,"Dashboard de Auditoría  —  Calidad y Auditoría de Campo",italic=True,color=C_GRAY,pt=10)
     doc.add_paragraph()
 
     # -- DATOS GENERALES --
@@ -1064,7 +1064,7 @@ def generar_informe(row, col_map, carpeta_salida, carpeta_fotos=None):
     for sec in doc.sections:
         fp=sec.footer.paragraphs[0]
         fp.alignment=WD_ALIGN_PARAGRAPH.CENTER
-        run(fp,f"Confidencial  —  Uso interno Entel Peru  |  Generado: {datetime.now().strftime('%d/%m/%Y %H:%M')}",
+        run(fp,f"Confidencial  —  Uso interno  |  Generado: {datetime.now().strftime('%d/%m/%Y %H:%M')}",
             pt=8,color=C_GRAY)
 
     # ---- GUARDAR ----

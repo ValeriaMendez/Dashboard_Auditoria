@@ -16,7 +16,7 @@ Criterio de filtrado (confirmado por Valeria, 31/08/2026):
     (pendiente, iniciada, finalizada, etc.). Si en algun momento se
     necesita volver a filtrar por estado, usar --estado.
   - "Coordenadas" se arma como "Coordenada Y,Coordenada X" (lat,lon).
-  - No se filtra por "Recurso" (en el ejemplo solo habia NAZCA_HOGAR).
+  - No se filtra por "Recurso" (en el ejemplo solo habia CALIDAD_CAMPO).
     Si el export real trae varios equipos/recursos y solo uno debe
     auditarse, pasalo con --recurso.
   - Se descartan filas de prueba (columna "Nombre" que empieza con
@@ -32,17 +32,17 @@ Criterio de filtrado (confirmado por Valeria, 31/08/2026):
     toca nada.
   - Especialista Tecnico (Valeria, 31/08/2026): la columna "Recurso" del
     export completo trae, por cada actividad, el tecnico de OFSC asignado
-    ese dia (ej. "BMP_CASTRO VEGA LUIS MIGUEL") -- es un dato del dia,
+    ese dia (ej. "ALFA_CASTRO VEGA LUIS MIGUEL") -- es un dato del dia,
     distinto del "Recurso" que se muestra en la pestana "Tecnicos
     auditados" (ese sale de Base_OFSC.xlsx, cruzado por OT, para
     auditorias ya realizadas). Se expone aqui como "Especialista Tecnico".
   - Grupo (Valeria, 31/08/2026): con --lista-et se cruza "Especialista
-    Tecnico" contra la hoja "Lista" de Lista_ET_NAZCA.xlsx (columnas
+    Tecnico" contra la hoja "Lista" de Lista_ET_CALIDAD.xlsx (columnas
     "Apellidos y Nombres" / "Grupo": G1/G2/G3) y se agrega la columna
-    "Grupo". El nombre en el export viene con prefijo "BMP_" y a veces
+    "Grupo". El nombre en el export viene con prefijo "ALFA_" y a veces
     truncado (sin el segundo nombre), por eso el cruce es por PREFIJO
     normalizado (sin tildes, mayusculas), no por igualdad exacta -- ej.
-    "BMP_GARCIA TORRES HUGO" hace match con "GARCIA TORRES HUGO
+    "ALFA_GARCIA TORRES HUGO" hace match con "GARCIA TORRES HUGO
     DANIEL" de la lista. Si no hay match, o no se pasa --lista-et, el
     Grupo queda vacio para esa fila (no rompe el resto del pipeline).
     Este Grupo es lo que usa assign_auditors.py para priorizar G2/G3.
@@ -62,10 +62,10 @@ Criterio de filtrado (confirmado por Valeria, 31/08/2026):
     excluir a mano (ej. "la orden de los olivos, no la consideres").
   - Propietario de Red (Valeria, 09/09/2026): solo se auditan
     instalaciones sobre red WINET -- se descarta todo lo que no sea WINET
-    (ej. ENTEL) por la columna 'Propietario de Red'. Usar
+    (ej. la propia) por la columna 'Propietario de Red'. Usar
     --incluir-otros-propietarios para desactivar esto.
   - GPON: se probo un filtro por 'Recurso' conteniendo "GPON" (09/09/2026)
-    para sacar el sub-bucket "GPON" de NAZCA_HOGAR, pero Valeria pidio
+    para sacar el sub-bucket "GPON" de CALIDAD_CAMPO, pero Valeria pidio
     (09/09/2026, mismo dia) NO filtrar por Recurso -- se quito
     (filtrar_excluir_gpon queda sin usar, no se llama desde main()). El
     filtro de "Propietario de Red" de arriba es el que queda vigente.
@@ -74,8 +74,8 @@ Uso:
     python scripts/reduce_export.py \
         --entrada export_completo_del_dia.xlsx \
         --salida data/output/reducido_2026-08-31.xlsx \
-        --lista-et data/input/Lista_ET_NAZCA.xlsx \
-        [--recurso NAZCA_HOGAR] [--estado pendiente,iniciada] \
+        --lista-et data/input/Lista_ET_CALIDAD.xlsx \
+        [--recurso CALIDAD_CAMPO] [--estado pendiente,iniciada] \
         [--incluir-otros-tipos] [--excluir-ot 100000001,100000002]
 """
 from __future__ import annotations
@@ -106,9 +106,9 @@ def cargar_lista_et(ruta: str | None) -> pd.DataFrame | None:
 
 
 def resolver_grupo(especialista, lista_et: pd.DataFrame | None) -> str:
-    """Cruza el especialista tecnico del export contra la Lista ET NAZCA por
+    """Cruza el especialista tecnico del export contra la Lista ET CALIDAD por
     TOKENS (palabras), no por prefijo: el nombre del export a veces viene
-    truncado ('BMP_GARCIA TORRES HUGO' vs. lista 'GARCIA TORRES
+    truncado ('ALFA_GARCIA TORRES HUGO' vs. lista 'GARCIA TORRES
     HUGO DANIEL' -- prefijo funciona) y a veces viene en un formato mas corto
     y con las palabras reordenadas (visto por primera vez 01/09/2026:
     'Muñoz pedro' = apellido paterno + nombre, sin apellido materno, vs.
@@ -119,7 +119,7 @@ def resolver_grupo(especialista, lista_et: pd.DataFrame | None) -> str:
     Grupo vacio, no rompe el resto del pipeline."""
     if lista_et is None or not isinstance(especialista, str) or not especialista.strip():
         return ""
-    limpio = re.sub(r"^BMP[_ ]*", "", _normalizar_nombre(especialista)).strip()
+    limpio = re.sub(r"^ALFA[_ ]*", "", _normalizar_nombre(especialista)).strip()
     if not limpio:
         return ""
     tokens = set(limpio.split())
@@ -172,7 +172,7 @@ def filtrar_solo_instalacion(df: pd.DataFrame) -> pd.DataFrame:
 
 def filtrar_excluir_gpon(df: pd.DataFrame) -> pd.DataFrame:
     """Descarta filas del sub-bucket "GPON" (pedido de Valeria, 09/09/2026:
-    dentro de NAZCA_HOGAR ya no se auditan las de ahí, solo "Norte" y
+    dentro de CALIDAD_CAMPO ya no se auditan las de ahí, solo "Norte" y
     "Sur").
 
     OJO -- el árbol de carteras/buckets de OFSC no viaja como columna en el
@@ -182,11 +182,11 @@ def filtrar_excluir_gpon(df: pd.DataFrame) -> pd.DataFrame:
     'Instalación-Hogar-Fibra') -- es por la columna 'Recurso' (aquí ya
     renombrada a 'Recurso' por normalizar_columna_especialista): las colas
     de GPON tienen "GPON" metido en el propio nombre del recurso (ej.
-    'HOME_PROV_ZONA_III_GPON_B2C', 'JLB_PROV_ZONA_VI_GPON_B2C'), mientras
+    'BETA_PROV_ZONA_III_GPON_B2C', 'JLB_PROV_ZONA_VI_GPON_B2C'), mientras
     que Norte/Sur traen técnicos con nombre de persona (ej.
-    'BMP_RUIZ SOTO MARIO ANDRES', 'HOME_DIAZ JOSE MANUEL'), sin
+    'ALFA_RUIZ SOTO MARIO ANDRES', 'BETA_DIAZ JOSE MANUEL'), sin
     "GPON". Una actividad SIN técnico asignado todavía (Recurso =
-    'NAZCA_HOGAR' a secas, antes de las 6pm) no se puede clasificar todavía
+    'CALIDAD_CAMPO' a secas, antes de las 6pm) no se puede clasificar todavía
     -- se deja pasar tal cual, igual que antes de este filtro."""
     col = "Recurso" if "Recurso" in df.columns else None
     if col is None:
@@ -202,7 +202,7 @@ def filtrar_excluir_gpon(df: pd.DataFrame) -> pd.DataFrame:
 def filtrar_solo_winet(df: pd.DataFrame) -> pd.DataFrame:
     """Descarta filas cuyo 'Propietario de Red' no sea WINET (pedido de
     Valeria, 09/09/2026: solo se auditan instalaciones sobre red de WINET,
-    no las de red ENTEL).
+    no las de red propia).
 
     Si la columna no existe en el export (formato viejo, o si el nombre
     exacto de la columna resulta ser otro), no filtra nada y avisa -- igual
@@ -274,7 +274,7 @@ def main():
     ap.add_argument(
         "--lista-et",
         default=None,
-        help="Ruta a Lista_ET_NAZCA.xlsx (hoja 'Lista', columnas 'Apellidos y Nombres'/'Grupo'). "
+        help="Ruta a Lista_ET_CALIDAD.xlsx (hoja 'Lista', columnas 'Apellidos y Nombres'/'Grupo'). "
         "Si se pasa, agrega la columna 'Grupo' (G1/G2/G3) cruzando por 'Especialista Técnico'.",
     )
     ap.add_argument(
@@ -352,13 +352,13 @@ def main():
         sin_grupo = con_especialista & (salida["Grupo"] == "")
         if sin_grupo.any():
             faltantes_et = salida.loc[sin_grupo, "Especialista Técnico"].unique()
-            print(f"  (aviso: {sin_grupo.sum()} fila(s) con Especialista Técnico sin match en Lista_ET_NAZCA: {', '.join(faltantes_et)})")
+            print(f"  (aviso: {sin_grupo.sum()} fila(s) con Especialista Técnico sin match en Lista_ET_CALIDAD: {', '.join(faltantes_et)})")
 
     # Reordena: igual que el 'reducido' original (8 columnas) + "Estado de
     # actividad" -- lo necesita assign_auditors.py para nunca asignar una
     # actividad cancelada, aunque siga apareciendo en la lista -- + "Especialista
     # Tecnico" (columna "Recurso" del export completo) + "Grupo" (cruce con
-    # Lista_ET_NAZCA.xlsx, usado para priorizar G2/G3 en la asignación).
+    # Lista_ET_CALIDAD.xlsx, usado para priorizar G2/G3 en la asignación).
     salida = salida[[
         "Nombre", "Dirección", "Intervalo de tiempo", "Orden de trabajo",
         "Producto/Plan contratado", "Coordenadas", "Distrito", "Auditor",

@@ -2,8 +2,8 @@
 
 - canon_distrito("Jesus Maria") -> "Jesús María"; "Callao - La Perla" -> "La Perla";
   "Surco" -> "Santiago de Surco"; "Magdalena" -> "Magdalena del Mar"; "nan" -> "".
-- canon_nombre_et("BMP_MUÑOZ RIOS PEDRO") -> "Muñoz Rios Pedro" (sin prefijo de socio,
-  formato Titulo). "NAZCA_HOGAR" (marcador de OFSC) se deja igual.
+- canon_nombre_et("ALFA_MUÑOZ RIOS PEDRO") -> "Muñoz Rios Pedro" (sin prefijo de socio,
+  formato Titulo). "CALIDAD_CAMPO" (marcador de OFSC) se deja igual.
 El dashboard (index.html) tiene la misma lista en JS (DIST_LISTA) -- si se cambia una, cambiar la otra.
 """
 from __future__ import annotations
@@ -63,9 +63,9 @@ def canon_nombre_et(s) -> str:
     socio y en formato Titulo. Los nombres de OFSC vienen "APELLIDO1 APELLIDO2 NOMBRE1 NOMBRE2": se
     queda el 1.er apellido + el 1.er nombre. Si ya viene corto (2 palabras) no se toca."""
     n = " ".join(str(s or "").split())
-    if not n or re.fullmatch(r"NAZCA_?HOGAR", n, re.I):
+    if not n or re.fullmatch(r"CALIDAD_?CAMPO", n, re.I):
         return n
-    n = re.sub(r"^(BMPC|BMP|HOME)[_ ]+", "", n, flags=re.I)
+    n = re.sub(r"^(ALFAC|ALFA|BETA)[_ ]+", "", n, flags=re.I)
     n = re.sub(r"(^|[\s'-])(\S)", lambda m: m.group(1) + m.group(2).upper(), n.lower())
     # agrupa particulas con la palabra que sigue ("Del Castillo" = 1 palabra)
     grupos, i, toks = [], 0, n.split()

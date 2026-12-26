@@ -32,7 +32,7 @@ def hay_corrida_reciente() -> bool:
     req = urllib.request.Request(
         f"https://api.github.com/repos/{REPO}/actions/workflows/daily.yml/runs?per_page=5",
         headers={"Authorization": f"Bearer {TOKEN}", "Accept": "application/vnd.github+json",
-                 "User-Agent": "entel-audit-render-cron"})
+                 "User-Agent": "audit-render-cron"})
     try:
         with urllib.request.urlopen(req, timeout=20) as r:
             corridas = json.loads(r.read().decode()).get("workflow_runs", [])
@@ -63,7 +63,7 @@ for intento in range(1, 4):
         "Authorization": f"Bearer {TOKEN}",
         "Accept": "application/vnd.github+json",
         "Content-Type": "application/json",
-        "User-Agent": "entel-audit-render-cron",
+        "User-Agent": "audit-render-cron",
     })
     try:
         with urllib.request.urlopen(req, timeout=20) as r:

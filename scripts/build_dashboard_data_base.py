@@ -44,7 +44,7 @@ DESDE_DEFECTO = "2026-11-01"
 PREGUNTAS = {
     1: ("SST_1", "¿El especialista se encuentra correctamente registrado en OFSC?", False),
     2: ("SST_2", "¿El especialista emplea los EPPs completos?", False),
-    3: ("SST_3", "¿El especialista realizó el ATS y el PETAR, debidamente completados de acuerdo a los lineamientos establecidos por el área de SST de Entel?", False),
+    3: ("SST_3", "¿El especialista realizó el ATS y el PETAR, debidamente completados de acuerdo a los lineamientos establecidos por el área de SST de la empresa?", False),
     4: ("SST_4", "¿El especialista cuenta con arnés de seguridad en trabajos de altura?", False),
     5: ("VEH_1", "¿El vehiculo cumple con el brandeo, condiciones de impecabilidad y orden adecuado?", False),
     6: ("VEH_3", "¿El especialista cuenta con toda la documentación del vehículo vigente?", False),
@@ -98,7 +98,7 @@ AUDITORES = {  # OPERADORVALIDACION (en minusculas) -> nombre que usa el dashboa
 
 ESTADO_FINAL = {1: "cancelada", 2: "reprogramada", 3: "fallida", 4: "finalizada", 5: "no terminado"}
 
-PARTNER = {"BMPC": "BMP", "BMP": "BMP", "HOME": "HOME"}
+PARTNER = {"ALFAC": "ALFA", "ALFA": "ALFA", "BETA": "BETA"}
 
 
 def _turno(rango) -> str:
@@ -122,7 +122,7 @@ def _distrito(txt) -> str:
 
 
 def _prefijo_socio_fuera(n: str) -> str:
-    for p in ("HOME_", "BMP_", "BMPC_"):
+    for p in ("BETA_", "ALFA_", "ALFAC_"):
         if n.upper().startswith(p):
             return n[len(p):].strip()
     return n

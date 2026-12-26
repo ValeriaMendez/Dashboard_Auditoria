@@ -10,7 +10,7 @@ Cómo funciona (importante entender esto):
   1. Este script le pide a Microsoft un código de 9 dígitos.
   2. TÚ abres https://microsoft.com/devicelogin en TU navegador (donde ya
      tienes tu sesión, o te loguea a Microsoft directamente -- nunca a mí),
-     escribes el código, y te logueas con tu usuario/clave de Entel ahí,
+     escribes el código, y te logueas con tu usuario/clave de la empresa ahí,
      en la página oficial de Microsoft.
   3. Microsoft le entrega a este script un "token" de acceso (no tu
      contraseña) con permiso para leer archivos, válido por un tiempo y
@@ -20,7 +20,7 @@ Cómo funciona (importante entender esto):
      tener que loguearte cada vez.
 
 Requisito previo (una sola vez): registrar una App en Azure AD /
-Microsoft Entra de Entel. Ver docs/guia_microsoft_graph.md para el
+Microsoft Entra de la empresa. Ver docs/guia_microsoft_graph.md para el
 paso a paso. Necesitas de ahí:
   - GRAPH_CLIENT_ID  (Id. de aplicación)
   - GRAPH_TENANT_ID  (Id. de directorio / tenant)

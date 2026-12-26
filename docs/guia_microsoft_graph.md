@@ -6,10 +6,10 @@ y Microsoft le entrega a la aplicación un permiso (token), nunca tu contraseña
 
 ## Parte 1 — Registrar la aplicación en Azure AD / Microsoft Entra
 
-1. Entra a [portal.azure.com](https://portal.azure.com) con tu cuenta de Entel.
+1. Entra a [portal.azure.com](https://portal.azure.com) con tu cuenta de la empresa.
 2. Busca **"Microsoft Entra ID"** (antes "Azure Active Directory") en el buscador de arriba.
 3. En el menú izquierdo: **Registros de aplicaciones** (App registrations) → **Nuevo registro**.
-4. Nombre: `entel-audit-bot` (o el que quieras).
+4. Nombre: `audit-bot` (o el que quieras).
 5. **Tipos de cuenta admitidos**: deja la opción por defecto (solo cuentas de este directorio organizativo).
 6. No hace falta URI de redirección para este flujo. Clic en **Registrar**.
 7. En la pantalla de resumen de la app, copia y guarda:
@@ -33,7 +33,7 @@ y Microsoft le entrega a la aplicación un permiso (token), nunca tu contraseña
 4. Clic en **Agregar permisos**.
 5. Si ves un botón de **"Conceder consentimiento de administrador"** (Grant admin consent) y tienes permisos para hacerlo, dale clic. Si no lo tienes o no aparece, no pasa nada — cuando hagas el primer login, Microsoft te va a pedir tu propio consentimiento (es tu cuenta, tus archivos).
 
-   **Si en el login te sale un error de "necesitas aprobación del administrador"**: significa que TI de Entel restringió el consentimiento de usuario para toda la organización. En ese caso hay que pedirle a TI que apruebe estos 3 permisos para esta app — es un paso de 2 minutos de su lado, no requiere que compartan nada contigo.
+   **Si en el login te sale un error de "necesitas aprobación del administrador"**: significa que TI de la empresa restringió el consentimiento de usuario para toda la organización. En ese caso hay que pedirle a TI que apruebe estos 3 permisos para esta app — es un paso de 2 minutos de su lado, no requiere que compartan nada contigo.
 
 ## Parte 4 — Completar el `.env`
 
@@ -60,7 +60,7 @@ e ingresa el código ABCD1234 para autenticarte.
 
 1. Abres ese link en tu navegador normal.
 2. Ingresas el código de 8-9 caracteres.
-3. Inicias sesión con tu cuenta de Entel **directamente en la página de Microsoft** (nunca en un formulario mío).
+3. Inicias sesión con tu cuenta de la empresa **directamente en la página de Microsoft** (nunca en un formulario mío).
 4. Listo — queda guardada la sesión en `.token_cache.json` (local, en `.gitignore`, nunca se sube a GitHub) para no tener que repetir esto cada vez. Se renueva sola mientras la uses con cierta frecuencia.
 
 ## Parte 6 — Descargar el formulario

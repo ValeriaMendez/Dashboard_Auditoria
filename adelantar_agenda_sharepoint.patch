@@ -107,7 +107,7 @@
 -        if: always()
 +        if: success() || (always() && inputs.fuente != 'sharepoint')
          run: |
-           git config user.name "entel-audit-bot"
+           git config user.name "audit-bot"
            git config user.email "actions@github.com"
 --- a/scraper/run_daily.py
 +++ b/scraper/run_daily.py

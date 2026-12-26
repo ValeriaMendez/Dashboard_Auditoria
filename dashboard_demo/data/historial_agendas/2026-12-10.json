@@ -753,7 +753,7 @@
  "ets_nuevos": [
   {
    "nombre": "Fajardo Valentin",
-   "partner": "BMP",
+   "partner": "ALFA",
    "agregado": "2026-12-01T09:15:00-05:00",
    "desde": "2026-12-01",
    "hasta": "2026-12-12",
@@ -761,7 +761,7 @@
   },
   {
    "nombre": "Sandoval Xavier",
-   "partner": "BMP",
+   "partner": "ALFA",
    "agregado": "2026-12-02T09:15:00-05:00",
    "desde": "2026-12-01",
    "hasta": "2026-12-12",
@@ -769,7 +769,7 @@
   },
   {
    "nombre": "Villarreal Sergio",
-   "partner": "BMP",
+   "partner": "ALFA",
    "agregado": "2026-12-03T09:15:00-05:00",
    "desde": "2026-12-01",
    "hasta": "2026-12-12",
@@ -777,7 +777,7 @@
   },
   {
    "nombre": "Zambrano Sergio",
-   "partner": "BMP",
+   "partner": "ALFA",
    "agregado": "2026-12-04T09:15:00-05:00",
    "desde": "2026-12-01",
    "hasta": "2026-12-12",
@@ -785,7 +785,7 @@
   },
   {
    "nombre": "Tejero Fabian",
-   "partner": "HOME",
+   "partner": "BETA",
    "agregado": "2026-12-01T09:15:00-05:00",
    "desde": "2026-12-01",
    "hasta": "2026-12-12",
@@ -793,7 +793,7 @@
   },
   {
    "nombre": "Albornoz Sergio",
-   "partner": "HOME",
+   "partner": "BETA",
    "agregado": "2026-12-02T09:15:00-05:00",
    "desde": "2026-12-01",
    "hasta": "2026-12-12",
@@ -801,7 +801,7 @@
   },
   {
    "nombre": "Olazabal Abel",
-   "partner": "HOME",
+   "partner": "BETA",
    "agregado": "2026-12-03T09:15:00-05:00",
    "desde": "2026-12-01",
    "hasta": "2026-12-12",
@@ -809,7 +809,7 @@
   },
   {
    "nombre": "Navarrete Benjamin",
-   "partner": "HOME",
+   "partner": "BETA",
    "agregado": "2026-12-04T09:15:00-05:00",
    "desde": "2026-12-01",
    "hasta": "2026-12-12",
@@ -819,7 +819,7 @@
  "criterios_sup": {
   "supervisores": {
    "Nicolas Prado": {
-    "partner": "HOME",
+    "partner": "BETA",
     "zonas": [
      "Los Olivos",
      "San Martín de Porres",
@@ -827,7 +827,7 @@
     ]
    },
    "Ivan Montes": {
-    "partner": "HOME",
+    "partner": "BETA",
     "zonas": [
      "Cercado de Lima",
      "Breña",
@@ -836,7 +836,7 @@
     ]
    },
    "Hugo Rivas": {
-    "partner": "HOME",
+    "partner": "BETA",
     "zonas": [
      "San Miguel",
      "Magdalena del Mar",
@@ -845,7 +845,7 @@
     ]
    },
    "Tomas Quiroz": {
-    "partner": "BMP",
+    "partner": "ALFA",
     "zonas": [
      "Ate",
      "La Molina",
@@ -853,7 +853,7 @@
     ]
    },
    "Emilio Lagos": {
-    "partner": "BMP",
+    "partner": "ALFA",
     "zonas": [
      "Santiago de Surco",
      "Chorrillos",
@@ -862,7 +862,7 @@
     ]
    },
    "Adrian Solis": {
-    "partner": "BMP",
+    "partner": "ALFA",
     "zonas": [
      "Miraflores",
      "San Isidro",
@@ -874,31 +874,31 @@
   "desempeno_bajo": [
    {
     "nombre": "Maldonado Abel",
-    "partner": "BMP",
+    "partner": "ALFA",
     "desde": "2026-12-07",
     "hasta": "2026-12-12"
    },
    {
     "nombre": "Galindo Marcelo",
-    "partner": "BMP",
+    "partner": "ALFA",
     "desde": "2026-12-07",
     "hasta": "2026-12-12"
    },
    {
     "nombre": "Delgadillo Ramiro",
-    "partner": "BMP",
+    "partner": "ALFA",
     "desde": "2026-12-07",
     "hasta": "2026-12-12"
    },
    {
     "nombre": "Barrientos Ismael",
-    "partner": "BMP",
+    "partner": "ALFA",
     "desde": "2026-12-07",
     "hasta": "2026-12-12"
    },
    {
     "nombre": "Espinar Abel",
-    "partner": "BMP",
+    "partner": "ALFA",
     "desde": "2026-12-07",
     "hasta": "2026-12-12"
    }

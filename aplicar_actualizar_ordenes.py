@@ -5,7 +5,7 @@ aplicar_actualizar_ordenes.py  (Valeria, 09/11/2026)
 Instala el boton "Actualizar ordenes" (lee el archivo de SharePoint) SIN tocar "Actualizar info de OFSC".
 Correr UNA vez, desde la carpeta del repo:
 
-    cd /d C:\\Users\\usuario\\entel-audit-bot-auto
+    cd /d C:\\Users\\usuario\\audit-bot-auto
     python aplicar_actualizar_ordenes.py
 
 Orden de lo que hace (si algo falla antes del paso 3, no se modifica ningun archivo):
