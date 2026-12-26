@@ -2,6 +2,8 @@
 
 Dashboard web para planificar y analizar auditorías de calidad en instalaciones de fibra óptica. Reúne la agenda del día, la asignación de auditores por reglas y cercanía, y el seguimiento histórico del cumplimiento.
 
+**[▶ Abrir la demo](https://pulse-audit-dashboard.onrender.com/)**
+
 Proyecto personal de portafolio de [@ValeriaMendez](https://github.com/ValeriaMendez).
 
 > **Demo con datos ficticios.** Los nombres, direcciones, coordenadas, órdenes y resultados son inventados. La información está fija en el 12/12/2026 y no se actualiza.
@@ -10,7 +12,8 @@ Proyecto personal de portafolio de [@ValeriaMendez](https://github.com/ValeriaMe
 
 ## Cómo ver la demo
 
-En la pantalla de ingreso, pulsa **Entrar como visitante**. No hace falta contraseña. El acceso es de solo lectura.
+1. Abre [pulse-audit-dashboard.onrender.com](https://pulse-audit-dashboard.onrender.com/). Si lleva un rato sin visitas, puede tardar cerca de un minuto en cargar.
+2. Pulsa **Entrar como visitante**. No hace falta contraseña y el acceso es de solo lectura.
 
 ## Qué resuelve
 
