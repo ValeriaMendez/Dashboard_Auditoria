@@ -62,7 +62,7 @@ Criterio de filtrado (confirmado por Valeria, 31/08/2026):
     excluir a mano (ej. "la orden de los olivos, no la consideres").
   - Propietario de Red (Valeria, 09/09/2026): solo se auditan
     instalaciones sobre red WINET -- se descarta todo lo que no sea WINET
-    (ej. ENTEL) por la columna 'Propietario de Red'. Usar
+    (ej. la propia) por la columna 'Propietario de Red'. Usar
     --incluir-otros-propietarios para desactivar esto.
   - GPON: se probo un filtro por 'Recurso' conteniendo "GPON" (09/09/2026)
     para sacar el sub-bucket "GPON" de NAZCA_HOGAR, pero Valeria pidio
@@ -202,7 +202,7 @@ def filtrar_excluir_gpon(df: pd.DataFrame) -> pd.DataFrame:
 def filtrar_solo_winet(df: pd.DataFrame) -> pd.DataFrame:
     """Descarta filas cuyo 'Propietario de Red' no sea WINET (pedido de
     Valeria, 09/09/2026: solo se auditan instalaciones sobre red de WINET,
-    no las de red ENTEL).
+    no las de red propia).
 
     Si la columna no existe en el export (formato viejo, o si el nombre
     exacto de la columna resulta ser otro), no filtra nada y avisa -- igual

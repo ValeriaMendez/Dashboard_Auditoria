@@ -1,8 +1,8 @@
 BOTON "ACTUALIZAR ORDENES" (lee el archivo de SharePoint)  -  09/11/2026
 
-1) Descomprime ESTE zip dentro de la carpeta del repo (C:\Users\usuario\entel-audit-bot-auto).
+1) Descomprime ESTE zip dentro de la carpeta del repo (C:\Users\usuario\audit-bot-auto).
    Quedan aplicar_actualizar_ordenes.py y la carpeta paquete_actualizar_ordenes\ (aun no se toca nada del repo).
-2) En cmd:  cd /d C:\Users\usuario\entel-audit-bot-auto
+2) En cmd:  cd /d C:\Users\usuario\audit-bot-auto
              python aplicar_actualizar_ordenes.py
    Hace el RESPALDO primero (respaldo_codigos\<fecha>\ + etiqueta git) y despues instala. No sube nada.
 3) Corre los comandos de git que te muestra al final.

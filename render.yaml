@@ -40,7 +40,7 @@ services:
 # Render, este es el bloque que se usaba antes (queda de referencia):
 #
 # - type: cron
-#   name: entel-audit-daily
+#   name: audit-daily
 #   env: python
 #   plan: starter
 #   schedule: "0 23 * * 1-5"

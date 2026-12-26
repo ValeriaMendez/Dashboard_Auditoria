@@ -61,9 +61,9 @@ descarga el export de actividades del día como .xlsx.
 
 *** ESTADO (03/09/2026, 4ta corrida): _seleccionar_bucket_nazca_hogar()
     tiró timeout esperando ver "NAZCA_HOGAR" -- la captura de depuración
-    mostró que el árbol carga colapsado (queda parado en "Entel Perú", el
+    mostró que el árbol carga colapsado (queda parado en la raíz, el
     nodo raíz) y solo se ven las carpetas de primer nivel (DOT-Inteligencia
-    Operacional / DOTecnicas / Entel Servicios), sin hijos cargados
+    Operacional / DOTecnicas / Servicios), sin hijos cargados
     todavía (el HTML trae <div class="edt-children toa-hidden"></div>
     vacío). Había que hacer clic primero en la flechita "Ampliar" de
     "DOTecnicas" para que cargue sus hijos (BAFI, Field Ops, GPON,
@@ -183,9 +183,9 @@ def _seleccionar_bucket_nazca_hogar(page: Page) -> None:
     seleccionado por defecto al loguearse.
 
     Confirmado con captura real (03/09/2026, 4ta corrida): el árbol carga
-    colapsado -- queda parado en "Entel Perú" (la raíz) y solo se ven las
+    colapsado -- queda parado en la raíz y solo se ven las
     carpetas de primer nivel (DOT-Inteligencia Operacional / DOTecnicas /
-    Entel Servicios), sin hijos cargados todavía. Hay que hacer clic
+    Servicios), sin hijos cargados todavía. Hay que hacer clic
     primero en la flechita "Ampliar" de "DOTecnicas" para que cargue sus
     hijos -- recién ahí aparece "NAZCA_HOGAR" en el DOM.
     """

@@ -44,7 +44,7 @@ DESDE_DEFECTO = "2026-11-01"
 PREGUNTAS = {
     1: ("SST_1", "¿El especialista se encuentra correctamente registrado en OFSC?", False),
     2: ("SST_2", "¿El especialista emplea los EPPs completos?", False),
-    3: ("SST_3", "¿El especialista realizó el ATS y el PETAR, debidamente completados de acuerdo a los lineamientos establecidos por el área de SST de Entel?", False),
+    3: ("SST_3", "¿El especialista realizó el ATS y el PETAR, debidamente completados de acuerdo a los lineamientos establecidos por el área de SST de la empresa?", False),
     4: ("SST_4", "¿El especialista cuenta con arnés de seguridad en trabajos de altura?", False),
     5: ("VEH_1", "¿El vehiculo cumple con el brandeo, condiciones de impecabilidad y orden adecuado?", False),
     6: ("VEH_3", "¿El especialista cuenta con toda la documentación del vehículo vigente?", False),

@@ -164,7 +164,7 @@ RE_USUARIO = re.compile(r"[a-z0-9._-]{3,30}")
 
 _creds0 = _credenciales_configuradas()
 app.secret_key = os.environ.get("SECRET_KEY") or hashlib.sha256(
-    ("entel-dashboard|" + (_creds0[0] + "|" + _creds0[1] if _creds0 else "sin-configurar")).encode("utf-8")
+    ("audit-dashboard|" + (_creds0[0] + "|" + _creds0[1] if _creds0 else "sin-configurar")).encode("utf-8")
 ).hexdigest()
 app.config.update(
     SESSION_COOKIE_HTTPONLY=True,
