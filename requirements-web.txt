@@ -1,0 +1,18 @@
+# Dependencias del SERVIDOR WEB (Render), no del scraper.
+#
+# server/app.py es un servidor Flask chico que solo sirve dashboard/ como
+# estático y llama a la API de GitHub para guardar reasignaciones -- no
+# necesita Playwright, pandas, numpy, msal ni python-docx (esas son del
+# scraper, que corre en GitHub Actions, no en Render). Antes Render usaba
+# el mismo requirements.txt del scraper para el deploy del dashboard, lo
+# que de paso obligaba a instalar Playwright completo (~48 MB) y hasta un
+# runtime de Node.js -- sin necesitarlo para nada -- e hizo que el deploy
+# se pasara del tiempo límite ("Timed Out", 11/09/2026). Con este archivo
+# el build de Render instala solo lo que server/app.py de verdad usa.
+#
+# Si algún día server/app.py necesita algo más (ej. para la página de
+# subida del Formulario de Auditoría), agregarlo acá -- no en
+# requirements.txt (ese sigue siendo solo para el scraper).
+flask>=3.0
+gunicorn>=22.0
+requests>=2.31

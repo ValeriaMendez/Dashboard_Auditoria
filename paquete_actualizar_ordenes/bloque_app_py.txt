@@ -1,0 +1,18 @@
+1) DEBAJO de la linea  DAILY_WORKFLOW = "daily.yml"  en server/app.py, pega:
+
+# Boton "Actualizar ordenes" (Valeria, 09/11/2026): hace lo mismo que verificar_cortes.yml pero leyendo
+# el archivo de SharePoint (base_ofsc_auditoria.xlsx) en vez de entrar a OFSC.
+ACTUALIZAR_ORDENES_WORKFLOW = "actualizar_ordenes.yml"
+
+2) JUSTO ANTES de la linea  def _disparar_agenda(dias_adelante: int):  pega:
+
+@app.route("/api/actualizar-ordenes", methods=["POST"])
+@requiere_editor
+def actualizar_ordenes():
+    """Boton "Actualizar ordenes" del dashboard (Valeria, 09/11/2026): igual que "Actualizar info de OFSC"
+    (/api/forzar-verificacion, que se queda como esta) pero lee la base de SharePoint en vez de entrar a
+    OFSC (scraper/actualizar_ordenes.py, .github/workflows/actualizar_ordenes.yml). Solo actualiza estados,
+    ET y ordenes nuevas: no reasigna nada. El resultado se ve cuando GitHub Actions termine (~1 minuto) y
+    Render redeploye."""
+    ok, mensaje = _disparar_workflow_github(ACTUALIZAR_ORDENES_WORKFLOW, VERIFICAR_CORTES_REF)
+    return jsonify({"ok": ok, "mensaje": mensaje}), (200 if ok else 502)

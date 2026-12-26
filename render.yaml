@@ -1,0 +1,57 @@
+# Configuración de despliegue para Render (Blueprint).
+# En Render: New -> Blueprint -> conectar este repo de GitHub -> Render lee
+# este archivo solo. Las variables marcadas "sync: false" las completas TÚ
+# manualmente en el panel de Render (nunca van escritas acá ni en GitHub).
+#
+# Alcance (decidido el 07/09/2026): Render SOLO publica el dashboard como
+# sitio web -- el scraper de OFSC sigue corriendo exclusivamente en GitHub
+# Actions (.github/workflows/daily.yml), que ya funciona solo todos los días
+# y además sube dashboard/data/latest.json al repo. No se duplica el scraper
+# acá para no generar 2 logins a OFSC el mismo día compitiendo entre sí.
+#
+# Con auto-deploy activado (default de Render para Blueprints conectados a
+# GitHub), cada vez que GitHub Actions sube un latest.json nuevo, Render
+# redespliega solo y el dashboard queda actualizado sin que nadie toque
+# nada -- ese es el paso que faltaba para el "cero trabajo manual".
+
+services:
+  # Sitio del dashboard, protegido con usuario/contraseña (ver server/app.py)
+  # (los datos publicados son ficticios).
+  - type: web
+    name: entel-audit-dashboard
+    env: python
+    plan: free
+    autoDeploy: true
+    # requirements-web.txt (NO requirements.txt -- ese es del scraper, trae
+    # Playwright/pandas/numpy/msal que este servidor no usa para nada y
+    # hacían el deploy pesado -- causó un "Timed Out" real, 11/09/2026).
+    buildCommand: "pip install -r requirements-web.txt"
+    startCommand: "gunicorn server.app:app --bind 0.0.0.0:$PORT"
+    envVars:
+      - key: DASHBOARD_USER
+        sync: false
+      - key: DASHBOARD_PASS
+        sync: false
+
+# El job programado que corría el scraper acá quedó descartado (07/09/2026):
+# GitHub Actions ya lo hace solo, todos los días, funcionando en producción
+# desde el 02-06/09/2026 -- correrlo también en Render sería redundante.
+# Si en algún momento se quisiera mover el scraper de GitHub Actions a
+# Render, este es el bloque que se usaba antes (queda de referencia):
+#
+# - type: cron
+#   name: entel-audit-daily
+#   env: python
+#   plan: starter
+#   schedule: "0 23 * * 1-5"
+#   buildCommand: "pip install -r requirements.txt && playwright install --with-deps chromium"
+#   startCommand: "python scraper/run_daily.py"
+#   envVars:
+#     - key: OFSC_URL
+#       sync: false
+#     - key: OFSC_USERNAME
+#       sync: false
+#     - key: OFSC_PASSWORD
+#       sync: false
+#     - key: CUTOFF_HOUR_LIMA
+#       value: "18"

@@ -1,0 +1,12 @@
+BOTON "ACTUALIZAR ORDENES" (lee el archivo de SharePoint)  -  09/11/2026
+
+1) Descomprime ESTE zip dentro de la carpeta del repo (C:\Users\usuario\entel-audit-bot-auto).
+   Quedan aplicar_actualizar_ordenes.py y la carpeta paquete_actualizar_ordenes\ (aun no se toca nada del repo).
+2) En cmd:  cd /d C:\Users\usuario\entel-audit-bot-auto
+             python aplicar_actualizar_ordenes.py
+   Hace el RESPALDO primero (respaldo_codigos\<fecha>\ + etiqueta git) y despues instala. No sube nada.
+3) Corre los comandos de git que te muestra al final.
+4) Agrega en GitHub (Settings > Secrets and variables > Actions) el secret BASE_OFSC_URL
+   (y GRAPH_TENANT_ID / GRAPH_CLIENT_ID / GRAPH_CLIENT_SECRET cuando TI apruebe el permiso).
+5) Prueba en GitHub > Actions > "Actualizar órdenes desde el archivo de SharePoint" > Run workflow.
+"Actualizar info de OFSC" (verificar_cortes.yml) y daily.yml NO se modifican.
