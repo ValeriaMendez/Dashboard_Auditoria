@@ -125,6 +125,8 @@ def _credenciales_configuradas() -> tuple[str, str] | None:
 #   lector -> solo ve sus páginas, sin botones de acción
 # Cada editor/lector tiene además una lista de PÁGINAS permitidas
 # (resumen, asignaciones, especialistas, criterios, mapa). El admin ve todas.
+# Un usuario con "sin_clave": true en server/usuarios.json entra solo con su nombre, sin
+# contraseña. Es para visitantes: siempre es lector, sin acciones, y no puede modificar nada.
 # La cuenta principal es la de las variables DASHBOARD_USER / DASHBOARD_PASS de
 # Render: siempre es admin y nunca se puede borrar ni bloquear desde el
 # dashboard (así nadie se queda sin acceso por un error).
@@ -198,6 +200,10 @@ def _es_principal(usuario: str) -> bool:
     return bool(creds) and usuario.lower() == creds[0].lower()
 
 
+def _es_sin_clave(u: dict | None) -> bool:
+    return bool(u) and u.get("sin_clave") is True
+
+
 def _paginas_validas(lista) -> list[str]:
     if not isinstance(lista, list):
         return []
@@ -213,16 +219,22 @@ def _perfil(usuario: str) -> dict | None:
     u = _leer_usuarios()["usuarios"].get(usuario.lower())
     if not u or not u.get("activo", True):
         return None
-    rol = u.get("rol") if u.get("rol") in ROLES else "lector"
+    sin_clave = _es_sin_clave(u)
+    rol = u.get("rol") if u.get("rol") in ROLES and not sin_clave else "lector"
     paginas = list(PAGINAS) if rol == "admin" else _paginas_validas(u.get("paginas"))
     return {"usuario": usuario.lower(), "nombre": u.get("nombre") or usuario, "rol": rol,
             "alcance": u.get("alcance") if (rol == "editor" and u.get("alcance") in ("supervisores", "inspectores")) else "todos",
-            "paginas": paginas, "acciones": _acciones_del_rol(rol), "principal": False, "activo": True}
+            "paginas": paginas, "acciones": [] if sin_clave else _acciones_del_rol(rol),
+            "principal": False, "sin_clave": sin_clave, "activo": True}
 
 
 def _validar_credenciales(usuario: str, clave: str) -> dict | None:
     usuario = (usuario or "").strip()
-    if not usuario or not clave:
+    if not usuario:
+        return None
+    if not _es_principal(usuario) and _es_sin_clave(_leer_usuarios()["usuarios"].get(usuario.lower())):
+        return _perfil(usuario)
+    if not clave:
         return None
     creds = _credenciales_configuradas()
     if creds and usuario.lower() == creds[0].lower():
@@ -284,6 +296,8 @@ def requiere_login(vista):
         perfil = _usuario_actual()
         if perfil is None:
             return _sin_acceso(request.path.startswith("/api/"))
+        if perfil.get("sin_clave") and request.method not in ("GET", "HEAD", "OPTIONS"):
+            return jsonify({"ok": False, "mensaje": "Este usuario es de solo lectura."}), 403
         g.perfil = perfil
         return vista(*args, **kwargs)
 
@@ -385,7 +399,7 @@ def api_usuarios_listar():
         lista.append(_perfil(creds[0]))
     for nombre in sorted(_leer_usuarios()["usuarios"]):
         u = _leer_usuarios()["usuarios"][nombre]
-        rol = u.get("rol") if u.get("rol") in ROLES else "lector"
+        rol = u.get("rol") if u.get("rol") in ROLES and not _es_sin_clave(u) else "lector"
         lista.append({"usuario": nombre, "nombre": u.get("nombre") or nombre, "rol": rol,
                       "alcance": u.get("alcance") if (rol == "editor" and u.get("alcance") in ("supervisores", "inspectores")) else "todos",
                       "paginas": list(PAGINAS) if rol == "admin" else _paginas_validas(u.get("paginas")),
@@ -421,12 +435,15 @@ def api_usuarios_guardar():
         return jsonify({"ok": False, "mensaje": "La contraseña es obligatoria (mínimo 8 caracteres)."}), 400
     if clave and len(clave) < 8:
         return jsonify({"ok": False, "mensaje": "La contraseña debe tener al menos 8 caracteres."}), 400
+    if _es_sin_clave(existente) and rol != "lector" and not clave:
+        return jsonify({"ok": False, "mensaje": "Este usuario entra sin contraseña y solo puede ser Lector. Para darle otro rol, asígnale una contraseña."}), 400
     nuevo = dict(existente or {})
     nuevo.update({"nombre": str(p.get("nombre", "")).strip()[:60] or usuario, "rol": rol,
                   "paginas": paginas, "activo": activo,
                   "alcance": p.get("alcance") if (rol == "editor" and p.get("alcance") in ("supervisores", "inspectores")) else "todos"})
     if clave:
         nuevo["hash"] = generate_password_hash(clave)
+        nuevo.pop("sin_clave", None)
     datos["usuarios"][usuario] = nuevo
     ok, mensaje = _guardar_usuarios(datos)
     return jsonify({"ok": True, "respaldo": ok, "mensaje": "Guardado." if ok else "Guardado, pero no se pudo respaldar en GitHub (se perdería en el próximo deploy): " + mensaje})
